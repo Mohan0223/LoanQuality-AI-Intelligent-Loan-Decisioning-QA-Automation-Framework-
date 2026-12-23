@@ -12,4 +12,24 @@ A new setup-safety regression validates pip-tools' actual non-extra dependency m
 
 Automatic workflow triggers include code/configuration, RTM and manual test-data changes; result-only narrative/metadata updates are excluded so recording a completed run does not recursively trigger another full run. `workflow_dispatch` remains available. No deployment or repository-protection policy is implied by this filtering.
 
-The corrected source is prepared locally but has not been pushed. Automatic approval review treated the owner approval as limited to the earlier reviewed commit and rejected the additional dependency/workflow payload. Explicit approval for the CI correction and necessary CI follow-up changes is required before another push. A subsequent hosted run must verify the current backend suite, independent API/SQL/Newman/browser gates and PostgreSQL17 compatibility; those results remain pending. Local PostgreSQL18 evidence and planned Neo4j cases remain separate. Graph infrastructure is not installed or declared accepted by this CI work.
+The owner explicitly approved the correction and necessary CI follow-ups. The corrected source was pushed as `fdd7c67e55b480e79b77300bd4935a56ec46288f`. The earlier publication-review block is resolved; no new approval was assumed.
+
+## Verified successful hosted run
+
+[Run51285631480](https://github.com/Mohan0223/LoanQuality-AI-Intelligent-Loan-Decisioning-QA-Automation-Framework-/actions/runs/51285631480) completed **successfully** on Windows2025 using Python3.13.12, Node24.17.0 and actual PostgreSQL17.12. The approved publication, clean hash-locked setup, reference migrations/seeds, every required test step, schema validation, metadata export/upload and project-owned PostgreSQL shutdown passed.
+
+The uploaded `core-qa-summary` artifact was downloaded and inspected. It contains **only `summary.json`**,614 bytes compressed, with these verified counts and report hashes:
+
+| Required positive suite | Passed | Failures / errors / skips |
+| --- | --- | --- |
+| Backend |491 |0 /0 /0 |
+| Independent live HTTP |59 |0 /0 /0 |
+| Independent PostgreSQL |30 |0 /0 /0 |
+| Newman requests |27 |0 /0 /0 |
+| Edge browser |37 |0 /0 /0 |
+
+The added backend case is the bootstrap-lock regression. The Newman journey made150 assertions; its separate negative probe made151 assertions with exactly one intentionally failed assertion. The Edge regression passed37 cases and its separate public diagnostic probe failed exactly once as required. These intentional failures are excluded from positive suite counts. Seven Node reporter checks and25 framework/evidence checks passed. Both current-schema drift checks passed and the owned PostgreSQL cluster stopped successfully.
+
+[Machine-readable evidence](core-ci-results.json) preserves the source commit, run/artifact IDs, uploaded aggregate report metadata and bounded verification details. No raw authenticated reports, bodies, cookies, mail, screenshots, traces or videos were uploaded as artifacts. Downloaded job logs were retained only in ignored local storage; a JWT-shaped-value scan found zero matches. This is a bounded check, not a comprehensive secret guarantee.
+
+The actual hosted audit still reports **zero critical, five high and five moderate** legacy development-tool findings. The explicitly documented critical-level gate passed; the remaining findings are unresolved. This run establishes the hosted CI requirement's scoped implementation and PostgreSQL17 compatibility, alongside earlier local PostgreSQL18 evidence. It does not establish human acceptance, production/security readiness, full manual-review resolution or graph completion. All130 human cases remain NOT_RUN; Neo4j remains uninstalled.

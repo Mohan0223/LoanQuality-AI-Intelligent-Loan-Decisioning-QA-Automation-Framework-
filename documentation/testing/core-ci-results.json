@@ -1,0 +1,123 @@
+{
+  "status": "VERIFIED_HOSTED_SUCCESS",
+  "repository": "Mohan0223/LoanQuality-AI-Intelligent-Loan-Decisioning-QA-Automation-Framework-",
+  "run_id": 51285631480,
+  "run_url": "https://github.com/Mohan0223/LoanQuality-AI-Intelligent-Loan-Decisioning-QA-Automation-Framework-/actions/runs/51285631480",
+  "source_commit": "fdd7c67e55b480e79b77300bd4935a56ec46288f",
+  "runner": "windows-2025",
+  "python": "3.13.12",
+  "node": "24.17.0",
+  "postgres": "17.12",
+  "artifact": {
+    "id": 17642557756,
+    "name": "core-qa-summary",
+    "files": [
+      "summary.json"
+    ],
+    "size_bytes": 614,
+    "retention_days": 7,
+    "verified_download": true
+  },
+  "uploaded_summary": {
+    "scope": "Automated report metadata only; not human/core acceptance",
+    "job_status": "success",
+    "commit": "fdd7c67e55b480e79b77300bd4935a56ec46288f",
+    "reports": {
+      "backend": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 491,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "d8f0469aa682531fbe7f84d0e3cd160ff96cf35c0466a875e9af83df2b5bf22d"
+      },
+      "http": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 59,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "2a51cac021114ded2aeb3b90f0fb65f028f391f327b9f00edbdf3030a0a2d917"
+      },
+      "database": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 30,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "78462f35a7f96f0e1c7744358b7bd42656a200c987de992c93f60da738d2b41a"
+      },
+      "newman": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 27,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "ccc3aa652abe2473ceefd4dbba68aa57e1cf6a7d5111e112aef22af1cf74f971"
+      },
+      "browser": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 37,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "0a70c388b50f11e71636697e4ce1a83c66a9d1ddbdc24dae8ce5b506421a893a"
+      }
+    },
+    "passed": true
+  },
+  "additional_gates": {
+    "framework_checks": 25,
+    "node_reporter_checks": 7,
+    "newman_positive_requests": 27,
+    "newman_positive_assertions": 150,
+    "intentional_newman_failure": 1,
+    "intentional_browser_failure": 1,
+    "schema_drift_checks": 2,
+    "owned_cluster_stopped": true
+  },
+  "remaining_npm_advisories": {
+    "critical": 0,
+    "high": 5,
+    "moderate": 5
+  },
+  "prior_failure": {
+    "run_id": 51282564737,
+    "commit": "6e59ba6aaf153eb5ee5bf3b9e5025123062c3c11",
+    "stage": "fresh development dependency installation",
+    "test_success_claimed": false
+  },
+  "fix": {
+    "pip": "26.3",
+    "setuptools": "84.2.1",
+    "existing_application_pins_changed": false,
+    "clean_install_seed_pip": "25.3",
+    "hash_enforced_install_passed": true,
+    "setup_safety_cases_passed": 5
+  },
+  "privacy": {
+    "artifact_raw_reports": false,
+    "jwt_shaped_matches_in_downloaded_logs": 0,
+    "credentials_exported": false
+  },
+  "scope_limits": [
+    "Automated core CI only; not whole-platform or human acceptance",
+    "Neo4j implementation not started",
+    "Legacy development-tool high/moderate advisories remain open"
+  ]
+}

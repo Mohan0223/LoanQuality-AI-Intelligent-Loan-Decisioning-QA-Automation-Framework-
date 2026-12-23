@@ -1,5 +1,13 @@
 # Change log
 
+## 2026-12-23 ? Approved publication and verified hosted core CI
+
+- Published the reviewed source after explicit approval; first run51282564737 failed during a fresh dependency install before tests. The owner approved the CI correction and necessary follow-ups.
+- Pinned/hash-locked the existing pip26.3/setuptools84.2.1 tool versions, preserved prior application pins, added a setup dependency-closure regression and verified a clean pip25.3 install. Source commitfdd7c67 passed hosted core run51285631480.
+- Verified aggregate artifact:491 backend,59 HTTP,30 SQL,27 Newman request and37 Edge cases; zero failures/errors/skips in required positive reports. Reporter/framework checks and intentional negative probes passed their gates; schema checks and owned PostgreSQL17.12 shutdown succeeded.
+- Downloaded/inspected the614-byte summary-only artifact; raw authenticated reports/runtime data were not uploaded. Downloaded ignored logs had zero JWT-shaped matches. Legacy npm critical0/high5/moderate5 and human/core acceptance limitations remain documented.
+- Updated scoped CI/RTM evidence without whole-requirement acceptance. All130 human cases remain NOT_RUN and26 graph cases remain planned; Neo4j is not installed. Evidence-only narrative updates are separate from tested source provenance.
+
 ## 2026-12-23 ? Phase12 design and core CI preflight, not graph completion
 
 - Reviewed the original Levels1?2-before-infrastructure requirement and documented the open core/CI acceptance gate; no Neo4j server/driver, graph migration, worker or endpoint was installed/enabled/tested.

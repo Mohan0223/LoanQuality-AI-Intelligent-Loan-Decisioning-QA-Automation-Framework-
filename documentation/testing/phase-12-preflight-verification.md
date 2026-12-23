@@ -1,5 +1,7 @@
 # Phase 12 preflight and core CI preparation
 
+**Historical preflight snapshot.** The owner subsequently approved publication and necessary CI repairs. [Hosted core CI now passes](core-ci-verification.md); the publication/hosted-status block recorded below is preserved as history, not a current blocker.
+
 Date: **23 December2026**. Status: **DESIGN_ONLY; graph implementation NOT_STARTED**. This record is not Neo4j testing or core acceptance.
 
 The original master prompt's Section6 requires Levels1–2 before substantial optional infrastructure; Level2 includes GitHub Actions. The [delivery plan](../planning/04-delivery-plan.md) also gates graph work on core readiness. [Current entry gaps](core-readiness-before-graph.md) were reviewed. No explicit scope exception is recorded. No Neo4j server/driver was installed, graph table migrated, projection delivered, graph query executed or new graph fraud signal enabled.
