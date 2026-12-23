@@ -119,5 +119,86 @@
     "Automated core CI only; not whole-platform or human acceptance",
     "Neo4j implementation not started",
     "Legacy development-tool high/moderate advisories remain open"
-  ]
+  ],
+  "repeat_verification": {
+    "run_id": 51329527154,
+    "run_url": "https://github.com/Mohan0223/LoanQuality-AI-Intelligent-Loan-Decisioning-QA-Automation-Framework-/actions/runs/51329527154",
+    "source_commit": "de92f7bd571fc1d981897a48fcabfa00839181f7",
+    "status": "VERIFIED_HOSTED_SUCCESS",
+    "all_required_job_steps_succeeded": true,
+    "owned_cluster_stopped": true,
+    "artifact": {
+      "id": 17662156637,
+      "name": "core-qa-summary",
+      "files": [
+        "summary.json"
+      ],
+      "size_bytes": 612,
+      "verified_download": true
+    },
+    "uploaded_summary": {
+      "scope": "Automated report metadata only; not human/core acceptance",
+      "job_status": "success",
+      "commit": "de92f7bd571fc1d981897a48fcabfa00839181f7",
+      "reports": {
+        "backend": {
+          "valid": true,
+          "passed": true,
+          "counts": {
+            "tests": 491,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "sha256": "8abd9a70c12d30a2ac706547c84dce3b089acdca8eb0ca530e72b9a207c928dd"
+        },
+        "http": {
+          "valid": true,
+          "passed": true,
+          "counts": {
+            "tests": 59,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "sha256": "f7b6ad3e52e48d1b43c32ecda03dc2800760cffe3b071f2f7afca22f3dabd0a0"
+        },
+        "database": {
+          "valid": true,
+          "passed": true,
+          "counts": {
+            "tests": 30,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "sha256": "57725dd97a845258346dd003d2eaa609019e19b37b919d71267991af3808e9b5"
+        },
+        "newman": {
+          "valid": true,
+          "passed": true,
+          "counts": {
+            "tests": 27,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "sha256": "1b83641d259f9ac6a59ddd90a5703a1d515c92ed6cfce7a4bbdc37ac4c6b26ca"
+        },
+        "browser": {
+          "valid": true,
+          "passed": true,
+          "counts": {
+            "tests": 37,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          "sha256": "7babbd3e5a2addd3a49bf5be062df2c0be6e8b2de3842d26155555256ab9afa4"
+        }
+      },
+      "passed": true
+    },
+    "scope": "Repeat verification of published source and traceability update; original run evidence above is preserved."
+  }
 }

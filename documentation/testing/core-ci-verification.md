@@ -33,3 +33,11 @@ The added backend case is the bootstrap-lock regression. The Newman journey made
 [Machine-readable evidence](core-ci-results.json) preserves the source commit, run/artifact IDs, uploaded aggregate report metadata and bounded verification details. No raw authenticated reports, bodies, cookies, mail, screenshots, traces or videos were uploaded as artifacts. Downloaded job logs were retained only in ignored local storage; a JWT-shaped-value scan found zero matches. This is a bounded check, not a comprehensive secret guarantee.
 
 The actual hosted audit still reports **zero critical, five high and five moderate** legacy development-tool findings. The explicitly documented critical-level gate passed; the remaining findings are unresolved. This run establishes the hosted CI requirement's scoped implementation and PostgreSQL17 compatibility, alongside earlier local PostgreSQL18 evidence. It does not establish human acceptance, production/security readiness, full manual-review resolution or graph completion. All130 human cases remain NOT_RUN; Neo4j remains uninstalled.
+
+## Repeat verification of published traceability
+
+[Run51329527154](https://github.com/Mohan0223/LoanQuality-AI-Intelligent-Loan-Decisioning-QA-Automation-Framework-/actions/runs/51329527154) also completed **successfully**, testing commit `de92f7bd571fc1d981897a48fcabfa00839181f7`, which includes the published CI evidence and scoped RTM update. Every required job step passed, including fresh dependency/database setup, backend, API/SQL/Newman, Edge regression and diagnostic probe, schema validation, metadata export/upload and owned-cluster shutdown.
+
+Artifact `17662156637` was downloaded and verified to contain only `summary.json` (612 bytes compressed). Its source commit matches the tested commit and its positive counts are again backend491, HTTP59, database30, Newman27 and browser37, with zero failures, errors or skips in every positive suite. The machine-readable record preserves this second uploaded summary and its report hashes separately from the first successful run.
+
+This final evidence-only documentation update does not change the tested implementation or canonical test data and is outside the workflow's automatic path filters. The acceptance and Neo4j limitations above remain in effect.
