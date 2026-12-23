@@ -1,0 +1,192 @@
+{
+  "scope": "Phase12 design/core preflight; no Neo4j or hosted CI execution",
+  "graph": {
+    "installed": false,
+    "executed_cases": 0,
+    "planned_cases": 26,
+    "requirement_status": "PLANNED"
+  },
+  "backend": {
+    "tests": "490",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "73.893"
+  },
+  "framework": {
+    "tests": 25,
+    "new_ci_export_tests": 7,
+    "new_masking_tests": 2,
+    "existing_rechecks": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "manual_not_run": 130,
+  "workflow_static": {
+    "PowerShellRunBlocksParsed": 7,
+    "BackendVerifierParsed": true,
+    "ActionlintPassed": true,
+    "HostedRun": false
+  },
+  "actionlint": {
+    "Version": "v1.7.12",
+    "ArchiveSHA256": "6e7241b51e6817ea6a047693d8e6fed13b31819c9a0dd6c5a726e1592d22f6e9",
+    "WorkflowStaticCheck": "PASSED"
+  },
+  "publication": {
+    "repository": "https://github.com/Mohan0223/LoanQuality-AI-Intelligent-Loan-Decisioning-QA-Automation-Framework-",
+    "initial_local_commit": "f5228b7e2d079c010c3cf939c5fe1f30a4804eda",
+    "remote_configured": true,
+    "remote_heads_observed": 0,
+    "write_dry_run_passed": true,
+    "pushed": false,
+    "hosted_run": false,
+    "block": "Automatic approval review rejected public full-source publication; explicit user publication approval required."
+  },
+  "initial_publication_scan": {
+    "candidate_files": 255,
+    "known_configured_secret_matches": 0,
+    "jwt_shaped_matches": 0,
+    "scope": "Source/curated docs only; private/runtime directories excluded; not a comprehensive secret audit."
+  },
+  "handoff": {
+    "development": {
+      "head": "0006_policy_publication_keys",
+      "application_tables": 28,
+      "data_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "decision_provider_attempts": 0,
+        "loan_decisions": 0
+      },
+      "reference_rows": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "seed_policy_checksum_checked": true,
+      "runtime_privileges_checked": 18,
+      "immutable_triggers_checked": 3
+    },
+    "test": {
+      "head": "0006_policy_publication_keys",
+      "application_tables": 28,
+      "data_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "decision_provider_attempts": 0,
+        "loan_decisions": 0
+      },
+      "reference_rows": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "seed_policy_checksum_checked": true,
+      "runtime_privileges_checked": 18,
+      "immutable_triggers_checked": 3
+    },
+    "owned_ports_free": [
+      8001,
+      5173
+    ]
+  },
+  "local_aggregate_only": {
+    "scope": "Automated report metadata only; not human/core acceptance",
+    "job_status": "local",
+    "commit": null,
+    "reports": {
+      "backend": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 490,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "accea0ff4bf2470e48cc488dfbdc2bc1b7948c4c56632b72bd1ab84d6eb50931"
+      },
+      "http": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 59,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "10632afbd96da315a203095a635386de1b250700ed5832cdf567b6a9bfc6482c"
+      },
+      "database": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 30,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "cc2c488b4b6e6c7a4541a9cfe5f4a7697a834d1a0b0e5d1be1ca431ae7be4463"
+      },
+      "newman": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 27,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "674e206ecc02e879b2b08f49cbd00e6f4dffbdfce25b81db044381d54a45e5b5"
+      },
+      "browser": {
+        "valid": true,
+        "passed": true,
+        "counts": {
+          "tests": 37,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "sha256": "209e8d648606b13d9c33dd17eff019a63cfe3524431e9778afb31f1718bde4ca"
+      }
+    },
+    "passed": true
+  }
+}

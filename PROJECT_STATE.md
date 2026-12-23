@@ -10,7 +10,7 @@ Prepared: [graph/outbox design](documentation/graph/phase-12-design.md),26 plann
 
 Actual local checks: **490 backend cases passed** with lint/types; **25 framework checks passed**, including seven new CI export checks and two CI masking checks; actionlint and seven workflow PowerShell blocks passed static checks. The Phase10 success path now clears the expected diagnostic exit1 only after strict validation. The exporter reads current backend and retained Phase10/11 reports; no fresh hosted/all-suite run is implied.
 
-Next: prepare publication/access in the confirmed GitHub repository and obtain real hosted CI evidence, then close the remaining agreed core gates before substantial graph implementation. No remote/commit/push/dispatch occurred. Manual review resolution, release/recovery acceptance, human execution and the legacy Newman five-high/five-moderate tooling findings remain open. Local application schemas/routes/pins are unchanged.
+Next: obtain explicit approval to publish the prepared source/workflow in the confirmed public repository, then verify real hosted CI, then close the remaining agreed core gates before substantial graph implementation. Origin is configured and the initial local commit is f5228b7. The push dry run passed, but automatic approval review rejected public full-source publication without explicit publication approval. No source was pushed and no hosted run occurred. Manual review resolution, release/recovery acceptance, human execution and the legacy Newman five-high/five-moderate tooling findings remain open. Local application schemas/routes/pins are unchanged.
 
 Read [the Phase 8 guide](documentation/decisions/phase-8-risk-and-decisions.md), [ADR 0005](documentation/architecture/adr-0005-versioned-synthetic-decisions.md) and [the verification record](documentation/testing/phase-8-verification.md) for exact contracts, commands, file purposes and limits. Earlier phase records remain preserved.
 
@@ -19,7 +19,7 @@ Read [the Phase 8 guide](documentation/decisions/phase-8-risk-and-decisions.md),
 - Workspace: D:/Automated Loan Decisioning QA Framework; Windows/PowerShell. Python 3.13.12 at D:/Anaconda/python.exe, Node 24.17.0/npm 11.13.0 and PostgreSQL 18.6. Separate backend/QA virtual environments retain hash locks.
 - **No Phase 8 dependency was added or upgraded.** Both pip checks and the installed top-level npm graph passed. React/TypeScript/Vite, finance, HTTPX/Pillow and Playwright pins retain the Phase 7 baseline.
 - Ignored .env/.local preserve database credentials and separate development/test signing/mail/document keys. QA runners use ephemeral signing/rate scopes without rotating persistent keys.
-- GitHub destination is confirmed as https://github.com/Mohan0223/LoanQuality-AI-Intelligent-Loan-Decisioning-QA-Automation-Framework-. Initial source publication/access is being prepared; hosted CI is not yet claimed. No Site registration/publication, external email/provider call or deployment occurred. Synthetic data only.
+- GitHub origin is https://github.com/Mohan0223/LoanQuality-AI-Intelligent-Loan-Decisioning-QA-Automation-Framework-. Initial local commit f5228b7 is prepared; write dry run passed. Publication was blocked by automatic approval review pending explicit user approval of public full-source publication. No push or hosted run occurred. No Site registration/publication, external email/provider call or deployment occurred. Synthetic data only.
 
 ## Database and authority
 

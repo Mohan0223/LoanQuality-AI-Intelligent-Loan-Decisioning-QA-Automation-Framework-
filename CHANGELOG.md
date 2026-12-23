@@ -4,7 +4,7 @@
 
 - Reviewed the original Levels1?2-before-infrastructure requirement and documented the open core/CI acceptance gate; no Neo4j server/driver, graph migration, worker or endpoint was installed/enabled/tested.
 - Prepared seven-node graph, namespace/ownership/constraint/query and reliable outbox/version/recovery contracts. Added26 NOT_RUN graph case designs; current manual pack130, prior104-case baseline preserved. Graph requirement stays PLANNED/NOT_RUN; RTM totals57 partial/27 planned.
-- Added a full-SHA-pinned hosted Windows CI candidate, isolated backend verifier and count/hash-only exporter with seven negative/privacy tests. Hosted PostgreSQL17 compatibility remains unverified; local baseline remains18. No repository/remote/commit/push/dispatch/upload occurred.
+- Added a full-SHA-pinned hosted Windows CI candidate, isolated backend verifier and count/hash-only exporter with seven negative/privacy tests. Hosted PostgreSQL17 compatibility remains unverified; local baseline remains18. The owner supplied a public empty repository; origin and initial local commit are prepared and write dry run passed. Automatic approval review blocked the push pending explicit approval of public full-source publication; no source was pushed or CI dispatched.
 - Locally passed490 backend cases, backend static/types,25 framework checks, actionlint1.7.12 and PowerShell syntax validation. Corrected Phase10 verifier success exit propagation after the strict intentional-probe checks; validated its tail against retained probe evidence without claiming another browser run.
 - Live CI needs the repository destination; core review/release/human acceptance and legacy tooling advisory limitations remain open. No whole requirement accepted.
 
