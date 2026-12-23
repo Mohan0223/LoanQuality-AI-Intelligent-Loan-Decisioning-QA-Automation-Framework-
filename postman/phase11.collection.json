@@ -1,0 +1,755 @@
+{
+  "info": {
+    "name": "LoanQuality Phase11 synthetic API journey",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Local test target only. Python setup supplies verified synthetic accounts/evidence in memory. Never export runtime credentials, cookie jars or raw Newman summaries."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (pm.environment.get(\"base_url\") !== \"http://127.0.0.1:8001\") throw new Error(\"Refused non-test origin\");",
+          "pm.request.headers.upsert({key:\"Origin\",value:\"http://127.0.0.1:5173\"});",
+          "const csrf=pm.environment.get(\"csrf_token\"); if(csrf) pm.request.headers.upsert({key:\"X-CSRF-Token\",value:csrf});"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Functional request budget below 6000ms\", () => pm.expect(pm.response.responseTime < 6000).to.eql(true));",
+          "pm.test(\"Correlation header exists\", () => pm.expect(Boolean(pm.response.headers.get(\"X-Request-ID\"))).to.eql(true));",
+          "pm.test(\"Private password absent\", () => pm.expect(!pm.response.text().includes(pm.environment.get(\"test_user_password\"))).to.eql(true));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "System Health",
+      "item": [
+        {
+          "name": "Liveness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health/live"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Alive\", () => pm.expect(pm.response.json().data.status).to.eql(\"alive\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Database readiness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health/ready"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Real database connected\", () => pm.expect(pm.response.json().data.database).to.eql(\"connected\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Test environment identity",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/system/version"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Test identity\", () => pm.expect(pm.response.json().data.environment).to.eql(\"test\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Anonymous CSRF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/auth/csrf"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.environment.set(\"csrf_token\", pm.response.json().data.csrf_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verified applicant login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{test_user_email}}\", \"password\": \"{{test_user_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.environment.set(\"csrf_token\", pm.response.json().data.csrf_token); pm.environment.set(\"user_id\", pm.response.json().data.user.user_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Current applicant principal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Applicant role\", () => pm.expect(pm.response.json().data.roles).to.eql([\"APPLICANT\"]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Own user",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/users/{{user_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Own identity\", () => pm.expect(pm.response.json().data.id).to.eql(pm.environment.get(\"user_id\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Applicant cannot list all users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/users"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Loan Products",
+      "item": [
+        {
+          "name": "Published catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/products?page=1&page_size=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Bounded page\", () => {pm.expect(pm.response.json().data.total).to.eql(5); pm.expect(pm.response.json().data.items).to.have.length(2);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject page below minimum",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/products?page=0"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Loan Applications",
+      "item": [
+        {
+          "name": "Create owned draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{create_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/loans",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "var createdLoan=pm.response.json().data; pm.environment.set(\"draft_id\",createdLoan.id); pm.environment.set(\"draft_revision\",createdLoan.row_version); pm.environment.set(\"created_data\",JSON.stringify(createdLoan));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay draft creation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{create_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/loans",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Same draft replay\", () => pm.expect(pm.response.json().data).to.deep.eql(JSON.parse(pm.environment.get(\"created_data\")))); pm.test(\"Replay header\", () => pm.expect(pm.response.headers.get(\"Idempotent-Replayed\")).to.eql(\"true\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Owned draft detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/loans/{{draft_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Draft remains editable\", () => pm.expect(pm.response.json().data.status).to.eql(\"DRAFT\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid write has no status privilege",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "If-Match",
+                "value": "\"{{draft_revision}}\""
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/loans/{{draft_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"APPROVED\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Owned status filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/loans?status=DRAFT&page=1&page_size=2"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Draft filter\", () => pm.response.json().data.items.forEach(item => pm.expect(item.status).to.eql(\"DRAFT\")));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "KYC",
+      "item": [
+        {
+          "name": "Verified synthetic case",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/kyc/{{application_id}}/status"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Verified fixture evidence\", () => pm.expect((pm.response.json().data.case || pm.response.json().data).status).to.eql(\"VERIFIED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Generated document metadata",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/kyc/{{application_id}}/documents"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Three required generated documents\", () => pm.expect(pm.response.json().data.total).to.eql(3));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Loan Decisions",
+      "item": [
+        {
+          "name": "Run synthetic assessment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "If-Match",
+                "value": "\"{{application_revision}}\""
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{assessment_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/loans/{{application_id}}/submit-assessment",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accepted_demo_terms\": true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Default mock approval\", () => pm.expect(pm.response.json().data.status).to.eql(\"APPROVED\")); pm.environment.set(\"assessed_data\",JSON.stringify(pm.response.json().data));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay frozen assessment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "If-Match",
+                "value": "\"{{application_revision}}\""
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{assessment_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/loans/{{application_id}}/submit-assessment",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"accepted_demo_terms\": true}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.test(\"Same frozen assessment\", () => pm.expect(pm.response.json().data).to.deep.eql(JSON.parse(pm.environment.get(\"assessed_data\")))); pm.test(\"Replay header\", () => pm.expect(pm.response.headers.get(\"Idempotent-Replayed\")).to.eql(\"true\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authentication end",
+      "item": [
+        {
+          "name": "Rotate session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/refresh",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.environment.set(\"csrf_token\",pm.response.json().data.csrf_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout first applicant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Empty 204 body\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authorization",
+      "item": [
+        {
+          "name": "Signed-out principal is denied",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Second applicant CSRF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/auth/csrf"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.environment.set(\"csrf_token\",pm.response.json().data.csrf_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Second applicant login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"{{second_user_email}}\", \"password\": \"{{test_user_password}}\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));",
+                  "pm.environment.set(\"csrf_token\",pm.response.json().data.csrf_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Second owner cannot read assessed loan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/loans/{{application_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Second owner cannot read KYC",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/kyc/{{application_id}}/status"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"JSON object response\", () => pm.response.to.have.jsonSchema({type:\"object\"}));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout second applicant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Empty 204 body\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+name: Core QA (initial hosted verification pending)
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      # Hosted Windows2025 currently provides PostgreSQL17; local baseline remains18.
+      # Hosted compatibility is deliberately pending until this job actually runs.
+      POSTGRES_BIN: C:\Program Files\PostgreSQL\17\bin
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.local/playwright-browsers
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.17.0'
+      - name: Locked dependencies and project-owned database
+        run: |
+          if (-not (Test-Path -LiteralPath (Join-Path $env:POSTGRES_BIN 'postgres.exe'))) { throw 'Expected hosted PostgreSQL binaries are unavailable.' }
+          & (Join-Path $env:POSTGRES_BIN 'postgres.exe') --version
+          & './scripts/setup-local.ps1' -PythonExe (Get-Command python).Source -PostgresBin $env:POSTGRES_BIN -InstallDependencies
+          if ($LASTEXITCODE -ne 0) { throw 'Fresh setup failed.' }
+          foreach ($target in @('development', 'test')) {
+            & './scripts/migrate-database.ps1' -Environment $target
+            if ($LASTEXITCODE -ne 0) { throw 'Migration failed.' }
+            & './scripts/seed-data.ps1' -Environment $target
+            if ($LASTEXITCODE -ne 0) { throw 'Reference seed failed.' }
+          }
+          & 'qa/.venv/Scripts/python.exe' -m playwright install ffmpeg
+          if ($LASTEXITCODE -ne 0) { throw 'Video runtime installation failed.' }
+          & 'backend/.venv/Scripts/python.exe' scripts/mask_ci_values.py
+          if ($LASTEXITCODE -ne 0) { throw 'Generated test-key masking failed.' }
+      - name: Backend unit, persistence, static and type gates
+        run: ./scripts/verify-core-backend.ps1
+      - name: Independent API, PostgreSQL, Newman and negative gates
+        run: ./scripts/verify-phase11.ps1
+      - name: Independent Edge regression and public diagnostic probe
+        run: ./scripts/verify-phase10.ps1
+      - name: Validate current schemas
+        run: |
+          foreach ($target in @('development', 'test')) {
+            & './scripts/migrate-database.ps1' -Environment $target -Action check
+            if ($LASTEXITCODE -ne 0) { throw 'Schema drift detected.' }
+          }
+      - name: Export only aggregate report metadata
+        if: always()
+        run: |
+          if (-not (Test-Path -LiteralPath 'backend/.venv/Scripts/python.exe')) { throw 'No verifier interpreter; no success summary can be generated.' }
+          & 'backend/.venv/Scripts/python.exe' scripts/export_ci_summary.py --job-status '${{ job.status }}'
+          if ($LASTEXITCODE -ne 0) { throw 'Required reports/job status did not satisfy the metadata gate.' }
+      - name: Retain aggregate metadata only
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: core-qa-summary
+          path: ci-results/summary.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Stop only the project-owned cluster
+        if: always()
+        run: |
+          $workspaceRoot = [IO.Path]::GetFullPath($env:GITHUB_WORKSPACE)
+          $clusterPath = [IO.Path]::GetFullPath((Join-Path $workspaceRoot '.local/postgres-data'))
+          if (-not $clusterPath.StartsWith(($workspaceRoot + [IO.Path]::DirectorySeparatorChar), [StringComparison]::OrdinalIgnoreCase)) { throw 'Cluster path escaped the workspace.' }
+          $control = Join-Path $env:POSTGRES_BIN 'pg_ctl.exe'
+          if ((Test-Path -LiteralPath $control) -and (Test-Path -LiteralPath $clusterPath)) {
+            & $control -D $clusterPath status
+            if ($LASTEXITCODE -eq 0) {
+              & $control -D $clusterPath stop -m fast
+              if ($LASTEXITCODE -ne 0) { throw 'Owned cluster stop failed.' }
+            }
+          }
+          $global:LASTEXITCODE = 0

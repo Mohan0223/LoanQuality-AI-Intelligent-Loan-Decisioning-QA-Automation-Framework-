@@ -1,0 +1,35 @@
+# Local credentials, isolated environments and runtime state
+.env
+.env.*
+!.env.example
+.venv/
+.venv-*/
+**/.venv/
+.local/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Frontend output and package caches
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Generated evidence is retained locally; reviewed summaries live in documentation
+qa/reports/*
+!qa/reports/.gitkeep
+backend/reports/
+*.log
+playwright-report/
+test-results/
+ci-results/
+
+# Editor/OS state
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

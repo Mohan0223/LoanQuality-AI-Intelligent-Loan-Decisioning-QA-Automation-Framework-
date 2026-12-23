@@ -1,0 +1,94 @@
+{
+  "scope": "Phase9 scoped checks; not a rerun of the full Phase8 gate; no human executions",
+  "manual_validator": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "tests": "4",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "16.630"
+  },
+  "bounded_artifacts_scanned": 19,
+  "files_with_known_secret_or_jwt_hits": [],
+  "handoff": {
+    "development": {
+      "head": "0006_policy_publication_keys",
+      "application_tables": 28,
+      "data_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "decision_provider_attempts": 0,
+        "loan_decisions": 0
+      },
+      "reference_rows": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "seed_policy_checksum_checked": true,
+      "runtime_privileges_checked": 18,
+      "immutable_triggers_checked": 3
+    },
+    "test": {
+      "head": "0006_policy_publication_keys",
+      "application_tables": 28,
+      "data_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "decision_provider_attempts": 0,
+        "loan_decisions": 0
+      },
+      "reference_rows": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "seed_policy_checksum_checked": true,
+      "runtime_privileges_checked": 18,
+      "immutable_triggers_checked": 3
+    },
+    "owned_ports_free": [
+      8001,
+      5173
+    ]
+  }
+}

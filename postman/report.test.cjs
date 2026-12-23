@@ -1,0 +1,11 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {sanitize,junit,html} = require('./report.cjs');
+const one = () => ({run:{executions:[{item:{name:'A'},response:{code:200,responseTime:1,body:'PRIVATE'},request:{password:'PRIVATE'},assertions:[{assertion:'Status'}]}],failures:[]}});
+test('normal actual assertion passes',()=>assert.equal(sanitize(one()).passed,true));
+test('empty execution cannot pass',()=>assert.equal(sanitize({run:{executions:[]}}).passed,false));
+test('missing assertions cannot pass',()=>{const s=one();s.run.executions[0].assertions=[];assert.equal(sanitize(s).passed,false);});
+test('request error cannot pass',()=>{const s=one();s.run.executions[0].requestError={};assert.equal(sanitize(s).passed,false);});
+test('hidden runtime failure cannot pass',()=>{const s=one();s.run.failures=[{error:'PRIVATE'}];assert.equal(sanitize(s).passed,false);});
+test('private objects are never serialized',()=>{const r=sanitize(one());assert.equal(JSON.stringify(r).includes('PRIVATE'),false);assert.equal(html(r).includes('PRIVATE'),false);});
+test('unsafe request name is escaped in XML/HTML',()=>{const s=one();s.run.executions[0].item.name='<script>';const r=sanitize(s);assert.ok(!junit(r).includes('<script>'));assert.ok(!html(r).includes('<script>'));});

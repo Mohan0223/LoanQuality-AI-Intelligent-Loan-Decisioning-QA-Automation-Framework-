@@ -1,0 +1,1 @@
+"""Independent frontend acceptance checks."""

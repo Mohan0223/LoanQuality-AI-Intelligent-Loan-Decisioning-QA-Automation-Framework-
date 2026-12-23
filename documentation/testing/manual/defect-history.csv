@@ -1,0 +1,7 @@
+Bug ID,Timestamp UTC,From,To,Actor,Evidence / reason
+BUG-09-001,2026-12-16T16:44:22Z,,NEW,Codex agent,Retrospective workflow annotation; Before screenshot and storage flags contradict deletion wording.
+BUG-09-001,,NEW,ASSIGNED,Codex agent,Retrospective workflow annotation; no separate transition timestamp was captured. Assigned locally to the implementing Codex agent; no external issue created.
+BUG-09-001,,ASSIGNED,IN_PROGRESS,Codex agent,Retrospective workflow annotation; no separate transition timestamp was captured. Local wording correction; exact intermediate action time not separately logged; timestamp is the next recorded observation window.
+BUG-09-001,,IN_PROGRESS,FIXED,Codex agent,Retrospective workflow annotation; no separate transition timestamp was captured. Updated both display locations; no backend change.
+BUG-09-001,,FIXED,READY_FOR_RETEST,Codex agent,Retrospective workflow annotation; no separate transition timestamp was captured. Vite refreshed the corrected local source.
+BUG-09-001,2026-12-16T16:46:39Z,READY_FOR_RETEST,VERIFIED,Codex agent,Retrospective workflow annotation; Agent browser screenshot/journal and guarded storage observation. Not CLOSED; human acceptance pending.

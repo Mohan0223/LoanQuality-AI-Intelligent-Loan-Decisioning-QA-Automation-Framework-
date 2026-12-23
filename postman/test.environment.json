@@ -1,0 +1,114 @@
+{
+  "name": "LoanQuality isolated test TEMPLATE",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8001",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "test_user_email",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "test_user_password",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "second_user_email",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "csrf_token",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "application_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "application_revision",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "create_key",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "assessment_key",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "enabled": true,
+      "type": "secret"
+    },
+    {
+      "key": "applicant_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "decision_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "policy_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "workflow_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "workflow_version_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "execution_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    },
+    {
+      "key": "request_id",
+      "value": "",
+      "enabled": true,
+      "type": "default"
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

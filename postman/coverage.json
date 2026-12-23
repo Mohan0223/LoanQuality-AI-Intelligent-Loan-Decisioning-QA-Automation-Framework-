@@ -1,0 +1,21 @@
+{
+  "scope": "Only implemented local synthetic APIs; no placeholder requests execute for future modules.",
+  "folders": {
+    "Authentication": "Login, current principal, refresh/logout and denial; registration/verification provisioned privately by QA and separately covered by Python.",
+    "Users": "Own read and denied list; administrative role/status APIs remain covered by existing independent HTTP/UI evidence.",
+    "Loan Products": "Current catalog/page boundaries.",
+    "Loan Applications": "Draft create/replay/detail, invalid status write and own status filter.",
+    "KYC": "Previously generated/verified evidence status and metadata; binary upload controls are Python HTTP coverage.",
+    "Credit Risk": "Aggregated in submit-assessment, not a separate public risk endpoint.",
+    "Fraud": "Aggregated in submit-assessment; graph module pending Phase12.",
+    "Decision Rules": "Initial default policy via assessment; publication/simulation/replay separately tested by Python.",
+    "Loan Decisions": "Approved assessment and frozen response replay.",
+    "Workflows": "PLANNED Phase13; no runnable request invented.",
+    "Manual Review": "PLANNED Phase14 resolution; reaching review is not resolution.",
+    "Machine Learning": "PLANNED Phase15.",
+    "Dashboard": "PLANNED later reporting module.",
+    "Audit Logs": "Persistence and runtime privilege checks; no public audit-query API claimed.",
+    "Notifications": "Private local fixture mail only; public inbox/outcome API pending.",
+    "System Health": "Live readiness/version and explicit test identity."
+  }
+}

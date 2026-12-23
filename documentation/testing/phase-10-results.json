@@ -1,0 +1,181 @@
+{
+  "scope": "Phase10 automated evidence; 37 distinct UI cases; compatibility samples are repeated logical cases.",
+  "browser": {
+    "edge": {
+      "counts": {
+        "tests": "37",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "162.634"
+      },
+      "browser_versions": [
+        "159.0.4402.55"
+      ],
+      "structured_execution": "qa\\reports\\phase10-artifacts\\d0409dfc78624cb591b02ec94befa487\\edge\\execution.json",
+      "build_source_sha256": [
+        "3eb797200759986693732b3c0ecb36d489451322f415deedd49cb3471b1da9bd"
+      ]
+    },
+    "chromium": {
+      "counts": {
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "9.557"
+      },
+      "browser_versions": [
+        "159.0.8154.6"
+      ],
+      "structured_execution": "qa\\reports\\phase10-artifacts\\7166d9ab3d874cfab2f33b769d222fb6\\chromium\\execution.json",
+      "build_source_sha256": [
+        "3df8b075752ecd4aee94034b79410640c2854bf81d70300746a042419936f899"
+      ]
+    },
+    "firefox": {
+      "counts": {
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "11.546"
+      },
+      "browser_versions": [
+        "159.0"
+      ],
+      "structured_execution": "qa\\reports\\phase10-artifacts\\f2acdabdcaaf477891419eea464785b3\\firefox\\execution.json",
+      "build_source_sha256": [
+        "3df8b075752ecd4aee94034b79410640c2854bf81d70300746a042419936f899"
+      ]
+    },
+    "webkit": {
+      "counts": {
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "5.548"
+      },
+      "browser_versions": [
+        "27.2"
+      ],
+      "structured_execution": "qa\\reports\\phase10-artifacts\\df6775e115a24a6db829c3f34e169b45\\webkit\\execution.json",
+      "build_source_sha256": [
+        "3df8b075752ecd4aee94034b79410640c2854bf81d70300746a042419936f899"
+      ]
+    }
+  },
+  "passing_browser_executions": 46,
+  "framework": {
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_browser_gate_tests": 7,
+    "manual_evidence_rechecks": 9
+  },
+  "intentional_probe": {
+    "expected_failure": true,
+    "application_pass": false,
+    "directory": "qa\\reports\\phase10-artifacts\\8036eca0197c414a94fc961e2e16fc9c\\edge\\25aa077ad1b37f711364",
+    "artifact_bytes": {
+      "failure.png": 25587,
+      "failure.webm": 97113,
+      "trace.zip": 187405
+    }
+  },
+  "bounded_scan": {
+    "files": 119,
+    "trace_zips": 2,
+    "known_secret_or_jwt_matches": []
+  },
+  "independent_qa_source_files_checked": 33,
+  "handoff": {
+    "development": {
+      "head": "0006_policy_publication_keys",
+      "application_tables": 28,
+      "data_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "decision_provider_attempts": 0,
+        "loan_decisions": 0
+      },
+      "reference_rows": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "seed_policy_checksum_checked": true,
+      "runtime_privileges_checked": 18,
+      "immutable_triggers_checked": 3
+    },
+    "test": {
+      "head": "0006_policy_publication_keys",
+      "application_tables": 28,
+      "data_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "decision_provider_attempts": 0,
+        "loan_decisions": 0
+      },
+      "reference_rows": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "seed_policy_checksum_checked": true,
+      "runtime_privileges_checked": 18,
+      "immutable_triggers_checked": 3
+    },
+    "owned_ports_free": [
+      8001,
+      5173
+    ]
+  },
+  "interrupted_fixture_cleanup": {
+    "interrupted_run": "2d61ade692f848b799976ddb3d3bebf4",
+    "engine": "firefox",
+    "user_id": "e8cd15ad-890e-466c-bd6e-9b88c69ea25a",
+    "account_created_at_utc": "2026-12-16T17:54:37.411317+00:00",
+    "cleanup": "EXACT_INTERRUPTED_FIXTURE_REMOVED",
+    "users_removed": 1,
+    "mail_captures_removed": 1,
+    "applicant_or_loan_records": 0,
+    "proof": "Unique generated fixture email/name; exact registration timestamp during incomplete Firefox run; no execution/context completion artifact; matching run directory creation time."
+  }
+}

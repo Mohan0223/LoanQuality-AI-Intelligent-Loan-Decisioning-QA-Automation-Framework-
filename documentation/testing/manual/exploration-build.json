@@ -1,0 +1,7 @@
+{
+  "session": "qa/reports/phase9-exploration/EXP09-9ae6540aec4a",
+  "before_source_sha256": "cbc988d4391db5825642b5a768b124bea74ccaa0c94dd01cd7162b62eac0bf21",
+  "after_source_sha256": "3e61865ba1173a9e020a50228ea9ce2f6ab2ed4bd5e686c57a093ae1ff1df8f5",
+  "fingerprint_scope": "Sorted relative POSIX path plus bytes for frontend/src, backend/app and backend/migrations/versions, extensions .py/.tsx/.ts/.css; excludes tests, scripts, docs and dependencies.",
+  "human_manual_execution": false
+}

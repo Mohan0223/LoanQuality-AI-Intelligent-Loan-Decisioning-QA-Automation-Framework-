@@ -1,0 +1,136 @@
+{
+  "phase": 11,
+  "automated_not_human": true,
+  "reports": {
+    "auth-http": {
+      "tests": "59",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "39.836"
+    },
+    "database": {
+      "tests": "30",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.466"
+    },
+    "newman": {
+      "tests": "27",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": ""
+    }
+  },
+  "positive_newman": {
+    "requests": 27,
+    "assertions": 150,
+    "failures": 0
+  },
+  "intentional_probe": {
+    "requests": 27,
+    "assertions": 151,
+    "expected_failures": 1,
+    "application_pass": false
+  },
+  "reporter_unit_tests": 7,
+  "framework_rechecks": 16,
+  "human_cases_not_run": 104,
+  "known_secret_scan": {
+    "files": 31,
+    "matches": []
+  },
+  "npm_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 5,
+    "high": 5,
+    "critical": 0,
+    "total": 10
+  },
+  "qa_source_sha256": "e113baf7db3383de5275a9198cbba08e5e917fe90c2b91763139b1faabbed465",
+  "handoff": {
+    "development": {
+      "head": "0006_policy_publication_keys",
+      "application_tables": 28,
+      "data_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "decision_provider_attempts": 0,
+        "loan_decisions": 0
+      },
+      "reference_rows": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "seed_policy_checksum_checked": true,
+      "runtime_privileges_checked": 18,
+      "immutable_triggers_checked": 3
+    },
+    "test": {
+      "head": "0006_policy_publication_keys",
+      "application_tables": 28,
+      "data_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "decision_provider_attempts": 0,
+        "loan_decisions": 0
+      },
+      "reference_rows": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "seed_policy_checksum_checked": true,
+      "runtime_privileges_checked": 18,
+      "immutable_triggers_checked": 3
+    },
+    "owned_ports_free": [
+      8001,
+      5173
+    ]
+  },
+  "readonly_sql": {
+    "read_only_script": "qa/sql/phase11-exploration.sql",
+    "result_sets": 9,
+    "final_transaction_status": "IDLE",
+    "writes": 0
+  }
+}
