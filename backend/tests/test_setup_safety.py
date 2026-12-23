@@ -1,10 +1,14 @@
 """Check setup retry and configuration guards without touching a real cluster."""
 
+import importlib.metadata
 import importlib.util
+import re
 from pathlib import Path
 from types import ModuleType
 
 import pytest
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 
 
 @pytest.fixture
@@ -66,3 +70,24 @@ def test_existing_configuration_without_cluster_credentials_is_preserved(
         bootstrap.prepare_settings()
     assert env.read_text(encoding="utf-8") == original
     assert not (tmp_path / ".local" / "postgres-credentials.json").exists()
+
+
+def test_development_tool_dependencies_are_hash_locked_even_when_preinstalled() -> None:
+    """A warm environment must not hide unpinned pip-tools bootstrap dependencies."""
+    lock = Path(__file__).resolve().parents[1] / "requirements-dev.txt"
+    blocks: dict[str, tuple[str, str]] = {}
+    for match in re.finditer(
+        r"^([A-Za-z0-9_.-]+)==([^\s\\]+)(.*?)(?=^[A-Za-z0-9_.-]+==|\Z)",
+        lock.read_text(encoding="utf-8"),
+        re.MULTILINE | re.DOTALL,
+    ):
+        blocks[canonicalize_name(match.group(1))] = (match.group(2), match.group(3))
+    for raw in importlib.metadata.requires("pip-tools") or []:
+        requirement = Requirement(raw)
+        if requirement.marker and not requirement.marker.evaluate({"extra": ""}):
+            continue
+        name = canonicalize_name(requirement.name)
+        assert name in blocks, f"Unpinned development tool dependency: {name}"
+        version, body = blocks[name]
+        assert requirement.specifier.contains(version)
+        assert "--hash=sha256:" in body
