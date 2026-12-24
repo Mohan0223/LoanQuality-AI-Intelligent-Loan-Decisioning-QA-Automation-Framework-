@@ -95,14 +95,16 @@ def load_target(environment: str) -> DatabaseTarget:
 
 def target_engine(target: DatabaseTarget) -> Engine:
     """One maintenance connection, finite SQL waits, no ambient host routing."""
+    connect_args: dict[str, str | int] = {
+        "connect_timeout": 3,
+        "options": "-c statement_timeout=60000 -c lock_timeout=5000 -c search_path=public",
+    }
+    if target.environment != "production":
+        connect_args["hostaddr"] = "127.0.0.1"
     return create_engine(
         target.url.get_secret_value(),
         poolclass=NullPool,
-        connect_args={
-            "hostaddr": "127.0.0.1",
-            "connect_timeout": 3,
-            "options": "-c statement_timeout=60000 -c lock_timeout=5000 -c search_path=public",
-        },
+        connect_args=connect_args,
         echo=False,
         hide_parameters=True,
     )
