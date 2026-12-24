@@ -87,8 +87,7 @@ def upgrade() -> None:
             runtime_role := CASE current_database()
                 WHEN 'loanquality_dev' THEN 'loanquality_app'
                 WHEN 'loanquality_test' THEN 'loanquality_test_runtime'
-                ELSE NULL END;
-            IF runtime_role IS NULL THEN RAISE EXCEPTION 'Unexpected migration target'; END IF;
+                ELSE current_user END;
             EXECUTE format('GRANT SELECT, INSERT ON TABLE public.idempotency_requests TO %I',
                            runtime_role);
         END $$;
