@@ -1,0 +1,72 @@
+{
+  "status": "LOCAL_FULFILLMENT_DOMAIN_VERIFIED_RUNTIME_INCOMPLETE",
+  "recorded_on": "2026-12-24",
+  "working_tree_changes": true,
+  "hosted_for_this_step": false,
+  "scope": "Pure supplemental upload/acceptance, exact-template bridge and adjacent domain guards",
+  "suite": {
+    "tests": 327,
+    "passed": 327,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings_as_errors": true,
+    "reported_seconds": 0.67,
+    "by_module": {
+      "tests.test_review_fulfillment_domain": 183,
+      "tests.test_review_evidence_domain": 95,
+      "tests.test_manual_review": 49
+    }
+  },
+  "static": {
+    "ruff_lint": "PASS",
+    "ruff_formatted_files": 99,
+    "mypy_source_files": 89
+  },
+  "manual_evidence_check": {
+    "tests": 9,
+    "passed": 9,
+    "reported_seconds": 0.59
+  },
+  "sha256": {
+    "backend/reports/core-fulfillment-domain.xml": "9730b75455072b58617e9a484b56523caea84e17b5554d2b6313a09abb58bb92",
+    "backend/reports/core-fulfillment-domain.html": "17a432ccf6efc945d58dac409c37c7a45bd05679ef48b8d1c0c25e9229e9c5b1",
+    "backend/app/services/review_fulfillment_domain.py": "a61cf59d8808140a078893c5f22ed06f3fa9e70568a59f76f0d4f386e5abed4a",
+    "backend/tests/test_review_fulfillment_domain.py": "eb52f571732e815e67c852cc2692c402410abcc4aa7df7307d6e97621f19305c",
+    "backend/app/services/review_evidence_domain.py": "f3ee647b94ad5bd4c00142485b959960dbdbeebc9f8facc2e1789f0e92822030",
+    "backend/app/services/manual_review.py": "dc1c4789b52d887534bcd4f0746ed04a9dc1ba228a8c35c727be9b9540a26fec"
+  },
+  "bounded_jwt_shape_scan": {
+    "backend/reports/core-fulfillment-domain.xml": 0,
+    "backend/reports/core-fulfillment-domain.html": 0
+  },
+  "lifecycle": {
+    "database_started_or_mutated": false,
+    "ports_observed_closed": {
+      "8001": true,
+      "5173": true,
+      "55432": true
+    }
+  },
+  "runtime_inventory": {
+    "unchanged_api_operations": 63,
+    "unchanged_schema": "0009_review_evidence",
+    "last_catalog_record": "documentation/testing/core-evidence-delivery-results.json"
+  },
+  "traceability": {
+    "requirements": 84,
+    "implementation": {
+      "PARTIAL": 59,
+      "PLANNED": 25
+    },
+    "human_not_run": 130
+  },
+  "not_verified": [
+    "supplemental storage/retention",
+    "durable provider claims/finalization/recovery",
+    "live fulfillment HTTP authorization/rollback/races",
+    "fulfillment UI",
+    "new full backend/HTTP/SQL/browser/build/hosted run",
+    "human acceptance"
+  ]
+}

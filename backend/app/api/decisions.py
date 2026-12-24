@@ -32,6 +32,7 @@ from app.services.decision_engine import (
 )
 from app.services.decisions import DecisionService, public_decision
 from app.services.loans import LoanService
+from app.services.review_projection import current_public_resolution
 
 
 class PublishPolicy(LoanBody):
@@ -136,6 +137,7 @@ def decision_router(dependencies: AuthDependencies, settings: KycSettings) -> AP
             "application_status": loan.status,
             "assessment_available": decision is not None,
             "decision": public_decision(decision) if decision else None,
+            "manual_resolution": current_public_resolution(auth.session, loan),
         }
         auth.session.commit()
         return response(request, data, headers={"ETag": f'"{loan.row_version}"'})

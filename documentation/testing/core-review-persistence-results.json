@@ -1,0 +1,138 @@
+{
+  "status": "VERIFIED_LOCAL_PERSISTENCE",
+  "published_baseline": "8f82488",
+  "working_tree_changes": true,
+  "hosted_for_this_step": false,
+  "migration": "0007_manual_review",
+  "databases": {
+    "development": {
+      "head": "0007_manual_review",
+      "application_tables": 31,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "drift_check": "passed"
+    },
+    "test": {
+      "head": "0007_manual_review",
+      "application_tables": 31,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "drift_check": "passed"
+    }
+  },
+  "reports": {
+    "backend": {
+      "path": "backend/reports/core-backend.xml",
+      "counts": {
+        "tests": 557,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "7a83a354dcf88000ad481f11cede8757f2b56b961a68bcc7620bea075401226e"
+    },
+    "database": {
+      "path": "qa/reports/core-review-database.xml",
+      "counts": {
+        "tests": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "b2c1614400fc8d879d7cdb577ede9d158b23ca170f7bdacc581dbaa72febbe2e"
+    }
+  },
+  "scope_limits": [
+    "HTTP review endpoints and CSRF adapter not registered",
+    "Staff queue/events/UI and public resolution projection pending",
+    "Fresh empty-database migration and downgrade not rehearsed in this step",
+    "Human acceptance and graph implementation remain pending"
+  ],
+  "new_test_breakdown": {
+    "domain": 49,
+    "persistence": 11,
+    "committed_concurrency_and_runtime": 6,
+    "included_in_backend_557": true
+  },
+  "static_checks": {
+    "pip_check": "passed",
+    "ruff_files": 82,
+    "mypy_files": 74,
+    "qa_helper_ruff_files": 2
+  },
+  "privacy": {
+    "final_report_files_scanned": 4,
+    "jwt_shaped_matches": 0,
+    "bounded_check_only": true
+  },
+  "traceability": {
+    "requirements": 84,
+    "partial": 59,
+    "planned": 25,
+    "human_not_run": 130
+  },
+  "lifecycle": {
+    "owned_postgres_cluster": "stopped",
+    "data_and_existing_credentials": "preserved",
+    "schema_reset": false,
+    "new_standing_grants": false
+  }
+}

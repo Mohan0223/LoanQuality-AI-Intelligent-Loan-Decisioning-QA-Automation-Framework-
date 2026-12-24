@@ -45,6 +45,14 @@ def verify_test_migration_cycle(*, allow_test_schema_reset: bool) -> None:
                 "decision_provider_attempts",
                 "loan_decisions",
                 "decision_executions",
+                "review_assignments",
+                "review_override_grants",
+                "review_resolutions",
+                "review_events",
+                "review_evidence_requests",
+                "review_evidence_submissions",
+                "review_evidence_verifications",
+                "review_evidence_acceptances",
             )
             for table in empty_required:
                 # Identifiers come only from the fixed source-code allowlist above.

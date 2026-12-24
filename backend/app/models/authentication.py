@@ -42,7 +42,11 @@ class Notification(UUIDPrimaryKey, UpdatedTimestamp, Base):
 
     __tablename__ = "notifications"
     __table_args__ = (
-        CheckConstraint("template IN ('VERIFY_EMAIL', 'RESET_PASSWORD')", name="template_allowed"),
+        CheckConstraint(
+            "template IN ('VERIFY_EMAIL', 'RESET_PASSWORD', 'REVIEW_OUTCOME', "
+            "'REVIEW_EVIDENCE_REQUEST')",
+            name="template_allowed",
+        ),
         CheckConstraint(
             "status IN ('PENDING', 'SENDING', 'SENT', 'FAILED')", name="status_allowed"
         ),

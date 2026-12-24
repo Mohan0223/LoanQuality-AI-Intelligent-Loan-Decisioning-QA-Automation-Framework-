@@ -1,6 +1,6 @@
 # Implemented API inventory
 
-Updated **16 December 2026, Asia/Calcutta**. Application version **0.1.0**. There are **49 application operations**: three health/version, sixteen authentication/account, twelve product/applicant/loan, two financial, eight KYC and eight decision/policy operations. Two generated documentation routes are separate. The domain design remains a proposal for endpoints/modules beyond this implemented inventory.
+Updated **24 December 2026, Asia/Calcutta**. Application version **0.1.0**. There are **66 application operations**: three health/version, sixteen authentication/account, twelve product/applicant/loan, two financial, eight KYC,eight decision/policy and seventeen review/request operations. Two generated documentation routes are separate. The domain design remains a proposal for endpoints/modules beyond this implemented inventory.
 
 ## Health and metadata
 
@@ -122,6 +122,76 @@ See [ADR 0004](../architecture/adr-0004-controlled-synthetic-kyc.md), [the Phase
 The portal uses submit-assessment. The earlier `/loans/{loan_id}/submit` remains record-only compatibility; an old key never silently starts assessment. Provider attempts/checkpoints commit outside external waits, finalization rechecks authorization/claim/evidence and completed results are immutable. Only a guarded owner helper configures recovery assignments; no role/override is granted. Policy author keys do not use the loan-specific idempotency resource FK. Decisions use controlled mock credit/income/fraud, frozen declared debt and frozen server payment; these are educational facts, not real provider verification or a loan offer. Current states include automatic APPROVED/REJECTED/MANUAL_REVIEW and technical PROCESSING_ERROR. Assigned manual resolution, work queues and outcome notifications remain pending.
 
 All decision/policy responses are no-store/nosniff. See [the Phase 8 guide](../decisions/phase-8-risk-and-decisions.md), [ADR 0005](../architecture/adr-0005-versioned-synthetic-decisions.md) and [observed verification](../testing/phase-8-verification.md).
+
+## Core assigned review API
+
+The first core review HTTP step added these six operations, moving the inventory from49 to55. They use tables introduced by `0007_manual_review`. The subsequent event section documents two additional operations on the current0008 schema.
+
+| Method | Route (under `/api/v1`) | Contract |
+| --- | --- | --- |
+| GET | `/reviews` | Active verified Officer/Analyst with `review:read_assigned`; current assignments only. `page=1`, `page_size=20` (max100), `status=MANUAL_REVIEW` by default; also accepts APPROVED, REJECTED and WITHDRAWN. Bounded queue summaries exclude internal notes. |
+| GET | `/reviews/{application_id}` | Current assigned reviewer only; application/revision, original public assessment, policy ID, active override grant and any staff resolution. The staff resolution includes its private reason. Returns quoted ETag. |
+| PUT | `/reviews/{application_id}/assignment` | Bound administrator with `permission:grant`; strict `reviewer_id`, optional boolean `replace=false`. Replacement must be explicit and revokes prior application grants. Assignment implies no override authority. |
+| POST | `/reviews/{application_id}/override-grants` | Bound administrator with `permission:grant`; separate assigned eligible `reviewer_id`, integer `hours=1` (1–24). Returns201 with grant references/interval. Reissue revokes previous scope grants. No self-grant. |
+| POST | `/reviews/{application_id}/override-grants/{grant_id}/revoke` | Bound administrator with `permission:grant`; empty JSON object. Scope checked; repeat revocation returns200 without another mutation/audit. |
+| POST | `/reviews/{application_id}/resolve` | Bound assigned reviewer plus valid scoped override. Required quoted positive `If-Match`; body: `prior_decision_id`, `policy_id`, APPROVED/REJECTED `outcome`, trimmed single-line `internal_reason` (10–1000 characters). Actor, grant, application and time cannot be supplied in the body. |
+
+Writes enforce trusted Origin, signed double-submit CSRF and session binding. All review responses/errors are no-store/nosniff with request correlation. Unassigned eligible reviewers see the same404 for existing/missing applications. Base Applicant, Administrator and QA roles cannot read/resolve reviews. Administrative authority alone grants no underwriting access. Operation-level403/404 denials retain fixed-code audit events without request bodies or notes.
+
+Resolution commits immutable resolution, application status/revision, public history, redacted audit and encrypted notification intent together. Local delivery starts after commit. The200 response includes only application/status/revision and public resolution, with a new ETag. Assigned detail can read the private reason; applicants cannot.
+
+Malformed inputs/revisions return422; missing `If-Match` returns428; missing override authority returns403 after assignment checks; stale/closed/duplicate resolution returns409. Unassigned/missing resources return404 after capability checks; unauthenticated requests retain401. After an uncertain resolution write, read current state. Assignment/grant writes serialize on the application lock but do not increment the application ETag, which represents application state rather than grant revision.
+
+Applicant loan detail/list and `/loans/{application_id}/decision` now contain optional `manual_resolution`: resolution ID, original decision/policy references, outcome, public reason, time and synthetic disclaimer. It excludes staff reason, reviewer and grant. `assessment`/`decision` still describe the original automatic outcome. Historical submission replay remains unchanged after resolution. List reads do not attach a newer resolution to an older application snapshot.
+
+Comments, evidence requests/recommendations and staff screens remain pending. See [ADR 0006](../architecture/adr-0006-assigned-manual-resolution.md) and [HTTP verification](../testing/core-review-api-verification.md). Earlier Phase8 pending-resolution statements above retain their historical scope.
+
+## Assigned review events
+
+The current inventory is **57 operations** after adding these two routes on schema `0008_review_events` (32 application tables):
+
+| Method | Route under `/api/v1` | Behavior |
+| --- | --- | --- |
+| GET | `/reviews/{application_id}/events` | Current assigned Officer/Analyst with read capability; page1/page_size20 by default, max100; newest revision first. Returns staff-only event history, actor/original-decision/policy references and quoted application ETag. |
+| POST | `/reviews/{application_id}/events` | Session-bound CSRF/Origin, current positive quoted `If-Match`, open MANUAL_REVIEW and current assignment. Returns201 with staff event, next application revision and ETag. |
+
+Strict body fields: `kind`, `internal_text`, and the kind-specific field. COMMENT requires1–2000 characters and `review:comment_assigned`. EVIDENCE_REQUEST requires10–2000 characters, an existing synthetic `requested_document_type` and the same comment capability. RECOMMENDATION requires10–2000 characters, APPROVED/REJECTED `recommended_outcome` and `review:recommend_assigned`. Other kind-specific fields must be absent/null. Actor, application, time and revision fields are rejected in the body. Text must be trimmed and single-line, without control/format characters.
+
+Events atomically advance the application revision and append a private event/redacted audit. They leave status, original decision, public status timeline and notifications unchanged. A recommendation grants no override authority. Final resolution using a revision from before the event returns409. Repeated/stale event writes conflict; read history after an uncertain result. Closed reviews reject new events but retain assigned read access. Reassignment preserves event history for the new assignee and denies the old assignee.
+
+Evidence requests are internal records only: no applicant delivery, KYC reopening or fulfillment endpoint is implemented here. Applicant responses and mail exclude every event body. Existing403/404 privacy,422 validation,428 missing revision and409 stale/closed contracts apply. See [event verification](../testing/core-review-events-verification.md). Earlier review-section statements about pending event APIs describe the preceding integration step; UI and evidence fulfillment are still pending.
+
+## Administrative review configuration metadata
+
+The administrative configuration step brought the inventory to59 operations with these two read-only routes, requiring a current Administrator with `permission:grant`. The subsequent request-delivery step adds four operations below:
+
+| Method | Route under `/api/v1` | Projection |
+| --- | --- | --- |
+| GET | `/reviews/administration/cases` | Open manual-review references/revision, current reviewer reference/name and active grant reference/expiry. Page1/page_size10, max100; optional exact `application_id`. No applicant facts, decision snapshots or private notes. |
+| GET | `/reviews/administration/cases/{application_id}/reviewers` | Eligible active/verified Officer/Analyst staff with assigned-read capability; excludes case owner and current issuer. Page1/page_size20, max100; returns staff reference/name/email/roles. |
+
+Assignment bodies may additionally include `expected_reviewer_id`, and override-issue bodies may include `expected_grant_id`. Explicit null expects no current reviewer/valid grant. A supplied identity that differs from current locked state returns409 `review_configuration_conflict` before changes. The administrator screen always supplies these conditions; omitted fields retain earlier client behavior. Actual replacement still requires `replace=true`; no-op same-reviewer assignment is not a replacement. These checks do not version the complete administrative history or increment application ETags.
+
+Case selection and staff metadata do not grant access to underwriting details. Base administrators cannot read private review history or resolve a case without separate eligible reviewer role, assignment and explicit grant from another administrator. Current role/session/case/eligibility are rechecked on every write. See [administration verification](../testing/core-review-administration-verification.md).
+
+## Controlled evidence-request delivery
+
+These four routes deliver explicitly published requests; recording a private EVIDENCE_REQUEST event alone sends nothing. All responses use `Cache-Control: no-store` and a quoted application-revision ETag. Reads default to page1/page_size20, maximum100 with stable newest-first ordering.
+
+| Method | Route under `/api/v1` | Contract |
+| --- | --- | --- |
+| POST | `/reviews/{application_id}/evidence-requests` | Bound CSRF/session, current assigned Officer/Analyst with read/comment capabilities, required positive quoted `If-Match`. Body: `source_event_id`, separate trimmed single-line `public_instruction` (10–1000 characters), optional strict integer `valid_for_hours` (1–168, default72). Category/actor/expiry are server-derived. Returns201 and one revision increment. |
+| POST | `/reviews/{application_id}/evidence-requests/{request_id}/cancel` | Same assignment/capabilities/CSRF/revision checks; empty body. First open-request cancellation increments once; a repeat with fresh revision preserves original cancellation and does not increment. Stale/expired/closed writes conflict. |
+| POST | `/loans/{application_id}/evidence-requests/{request_id}/submission` | Applicant-owned raw synthetic template upload. Authentication and ownership run before the body is consumed; request must be OPEN with a current quoted revision. `X-File-Name`, content type and bounded bytes are checked by the existing exact-template validator against the requested category and server-derived synthetic subject. Encrypted supplemental content is stored once and the application revision advances once. Original KYC/decision evidence is unchanged. Verification and staff acceptance are separate future operations. |
+| POST | `/loans/{application_id}/evidence-requests/{request_id}/verification` | Applicant-owned local exact-template verification of the stored encrypted submission. Current request/revision and content hash are rechecked under the application lock; a bounded `VERIFIED` result and 24-hour-or-earlier validity are persisted with one revision increment. This is a synthetic local proof, not a real identity/provider result, and it does not change KYC or approve the loan. |
+| GET | `/reviews/{application_id}/evidence-requests` | Current assigned staff with assigned-read permission; bounded request projection, without internal event text. |
+| GET | `/loans/{application_id}/evidence-requests` | Applicant with `loan:read_own`, own application only; missing/other-owner targets return the same404. Closed applications remain readable by their owner. |
+
+Public fields are exactly `id`, `document_type`, `public_instruction`, `status`, `created_at`, `expires_at`, `cancelled_at`. No staff IDs, source event, original assessment references or private notes are serialized. Effective status precedence: CANCELLED, then CLOSED outside MANUAL_REVIEW, then EXPIRED at expiry, otherwise OPEN. Requests cannot be republished from the same event, including after expiry/cancellation. New requests require a new private source event and explicit publication.
+
+Migration0009 binds event/application/category through a composite foreign key and unique source-event constraint. Public fields are immutable; only first cancellation can change. Publication/cancellation lock live user then application, atomically update revision/request/redacted audit/encrypted local intent, and never change the original decision, execution, application status or KYC evidence. The dispatcher runs after commit with bounded retry and no external email. Cancelling suppresses a pending intent and clears ciphertext, but cannot recall an already leased/delivered message; mail directs recipients to current status. Request expiry also bounds mail validity.
+
+Codes include403 role/capability denial,404 unassigned/missing/scoped request,409 `review_state_conflict` or `evidence_request_conflict`,422 malformed input and428 missing `If-Match`. Denials audit fixed codes without message text. Unsafe uncertain writes require fresh reads; no automatic replay is added. No request-upload endpoint or request UI is enabled; existing manual-review KYC upload/verification guards remain closed. [Delivery verification](../testing/core-evidence-delivery-verification.md) records scope and limits.
 
 ## Generated documentation and local usage
 

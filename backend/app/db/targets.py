@@ -13,7 +13,7 @@ from sqlalchemy.pool import NullPool
 
 from app.core.config import PROJECT_ROOT
 
-Environment = Literal["development", "test"]
+Environment = Literal["development", "test", "production"]
 
 
 @dataclass(frozen=True)
@@ -28,9 +28,33 @@ class DatabaseTarget:
 
 
 def load_target(environment: str) -> DatabaseTarget:
-    """Allow only this project's local development/test maintenance targets."""
-    if environment not in {"development", "test"}:
-        raise ValueError("Choose an explicit environment: development or test.")
+    """Load a guarded local target or an explicitly configured production target."""
+    if environment not in {"development", "test", "production"}:
+        raise ValueError("Choose an explicit environment: development, test, or production.")
+    if environment == "production":
+        values = dotenv_values(PROJECT_ROOT / ".env")
+        raw = (
+            os.environ.get("MIGRATION_DATABASE_URL")
+            or os.environ.get("DATABASE_URL")
+            or values.get("MIGRATION_DATABASE_URL")
+            or values.get("DATABASE_URL")
+        )
+        try:
+            url = make_url(raw or "")
+            valid = url.drivername == "postgresql+psycopg" and bool(
+                url.host and url.database and url.username and url.password
+            )
+        except (ArgumentError, ValueError, TypeError):
+            valid = False
+        if not valid:
+            raise ValueError("Production migration database URL is invalid or missing.")
+        return DatabaseTarget(
+            environment="production",
+            url=SecretStr(url.render_as_string(hide_password=False)),
+            database=url.database or "",
+            owner_role=url.username or "",
+            runtime_role=url.username or "",
+        )
     key, database, owner, runtime = (
         ("MIGRATION_DATABASE_URL", "loanquality_dev", "loanquality_migrator", "loanquality_app")
         if environment == "development"
@@ -91,5 +115,11 @@ def assert_connection_target(connection: Connection, target: DatabaseTarget) -> 
             "SELECT current_database(), current_user, host(inet_server_addr()), inet_server_port()"
         )
     ).one()
+    if target.environment == "production":
+        if tuple(observed[:2]) != (target.database, target.owner_role):
+            raise ValueError(
+                "Connected production database identity does not match the selected target."
+            )
+        return
     if tuple(observed) != (target.database, target.owner_role, "127.0.0.1", 55432):
         raise ValueError("Connected database identity does not match the selected local target.")

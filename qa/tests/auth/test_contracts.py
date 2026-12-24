@@ -20,7 +20,7 @@ def test_openapi_inventory_references_and_unique_operations(api_client):
         for method, value in item.items()
         if method in {"get", "post", "patch", "put", "delete"}
     ]
-    assert len(operations) == 49
+    assert len(operations) == 65
     ids = [value["operationId"] for _, _, value in operations]
     assert len(ids) == len(set(ids))
     assert ("/api/v1/loans/{application_id}/submit-assessment", "post") in {

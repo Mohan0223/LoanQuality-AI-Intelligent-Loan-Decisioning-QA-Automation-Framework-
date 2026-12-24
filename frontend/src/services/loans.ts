@@ -16,12 +16,17 @@ export interface Finances {
   monthly_income: string | null; existing_monthly_debt: string | null
   monthly_expenses: string | null; declared_credit_score: number | null
 }
+export interface ManualResolution {
+  id: string; prior_decision_id: string; policy_id: string; outcome: 'APPROVED' | 'REJECTED'
+  reason_code: string; resolved_at: string; disclaimer: string
+}
 export interface Loan {
   id: string; application_number: string; status: string; row_version: number
   loan_product: Product | null; applicant_profile: ApplicantProfile; financial_profile: Finances
   requested_amount: string | null; tenure_months: number | null; purpose: string | null
   synthetic_kyc_reference: string | null; submitted_at: string | null
   created_at: string; updated_at: string; assessment_available: boolean
+  manual_resolution?: ManualResolution | null
   assessment?: { id: string; outcome: string; reason_codes: string[]; policy_version: number; policy_checksum: string; algorithm_version: string; evaluated_at: string; disclaimer: string; assessed_values?: { mock_credit_score: number | null; mock_monthly_income: string | null; declared_existing_debt: string | null; monthly_payment: string | null; projected_dti_exact: { numerator: string; denominator: string } | null; kyc_status: string } } | null
   submission_snapshot: Record<string, unknown> | null
 }

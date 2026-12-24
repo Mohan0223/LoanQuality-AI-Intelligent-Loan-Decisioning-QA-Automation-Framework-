@@ -1,0 +1,73 @@
+name: Deploy demo
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'render.yaml'
+      - '.github/workflows/deploy-demo.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+      VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13.12'
+
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.17.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Backend static gates
+        working-directory: backend
+        run: |
+          python -m venv .ci-venv
+          . .ci-venv/bin/activate
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install ruff mypy
+          ruff check app tests
+          mypy app tests
+
+      - name: Frontend build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Trigger Render deploy
+        if: env.RENDER_DEPLOY_HOOK_URL != ''
+        run: curl --fail-with-body --silent --show-error -X POST "$RENDER_DEPLOY_HOOK_URL"
+
+      - name: Trigger Vercel deploy
+        if: env.VERCEL_DEPLOY_HOOK_URL != ''
+        run: curl --fail-with-body --silent --show-error -X POST "$VERCEL_DEPLOY_HOOK_URL"
+
+      - name: Report missing deployment hooks
+        if: env.RENDER_DEPLOY_HOOK_URL == '' || env.VERCEL_DEPLOY_HOOK_URL == ''
+        run: |
+          echo "Build passed. One or more deploy hooks are not configured; no deployment was triggered."

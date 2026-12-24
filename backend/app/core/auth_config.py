@@ -19,7 +19,7 @@ class AuthSettings(BaseSettings):
         hide_input_in_errors=True,
     )
 
-    app_env: Literal["development", "test"] = "development"
+    app_env: Literal["development", "test", "production"] = "development"
     jwt_secret: SecretStr
     mail_encryption_key: SecretStr
     jwt_issuer: str = Field(default="loanquality-local", min_length=1, max_length=100)

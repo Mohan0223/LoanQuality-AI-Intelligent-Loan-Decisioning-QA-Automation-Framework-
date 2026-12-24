@@ -58,6 +58,8 @@ if __name__ == "__main__":
             "phase7-database",
             "phase8-database",
             "phase11-database",
+            "core-review-database",
+            "core-evidence-database",
         ),
         default="phase2-database",
     )

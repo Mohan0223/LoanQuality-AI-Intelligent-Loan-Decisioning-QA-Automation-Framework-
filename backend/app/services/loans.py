@@ -35,6 +35,7 @@ from app.schemas.loans import (
 )
 from app.services.authentication import AuthError, AuthService, Principal
 from app.services.finance import calculate
+from app.services.review_projection import current_public_resolution
 
 PROFILE_FIELDS = (
     "date_of_birth",
@@ -363,6 +364,7 @@ class LoanService:
             "submission_snapshot": snapshot,
             "assessment_available": decision is not None,
             "assessment": public_decision(decision) if decision else None,
+            "manual_resolution": current_public_resolution(self.session, loan),
         }
 
     @staticmethod

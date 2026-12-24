@@ -438,3 +438,5 @@ a:has(> .brand) { text-decoration: none; }
 .kyc-history h3 { margin:0; font-size:1rem; }
 .kyc-history .kyc-verification-details { margin-top:12px; }
 @media(max-width:599px) { .kyc-document-grid { grid-template-columns:minmax(0,1fr); } .kyc-status-line { align-items:start; gap:12px; flex-direction:column; } .kyc-document .button { width:100%; } }
+
+.review-private-text { overflow-wrap: anywhere; }

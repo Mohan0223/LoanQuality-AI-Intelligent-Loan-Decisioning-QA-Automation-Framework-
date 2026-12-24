@@ -24,7 +24,7 @@ class Settings(BaseSettings):
 
     app_name: str = Field(default="LoanQuality AI", min_length=1, max_length=100)
     app_version: str = "0.1.0"
-    app_env: Literal["development", "test"] = "development"
+    app_env: Literal["development", "test", "production"] = "development"
     database_url: SecretStr
     allowed_origins: list[str] = Field(
         default_factory=lambda: ["http://127.0.0.1:5173", "http://localhost:5173"],

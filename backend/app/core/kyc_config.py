@@ -20,7 +20,7 @@ class KycSettings(BaseSettings):
         hide_input_in_errors=True,
     )
 
-    app_env: Literal["development", "test"]
+    app_env: Literal["development", "test", "production"]
     document_key: SecretStr
     max_file_bytes: int = Field(default=5 * 1024 * 1024, ge=1024, le=10 * 1024 * 1024)
     max_documents_per_application: int = Field(default=20, ge=5, le=50)
@@ -48,7 +48,9 @@ class KycSettings(BaseSettings):
         return base64.urlsafe_b64decode(self.document_key.get_secret_value())
 
     @classmethod
-    def for_environment(cls, environment: Literal["development", "test"]) -> "KycSettings":
+    def for_environment(
+        cls, environment: Literal["development", "test", "production"]
+    ) -> "KycSettings":
         name = (
             "TEST_DOCUMENT_ENCRYPTION_KEY" if environment == "test" else "DOCUMENT_ENCRYPTION_KEY"
         )

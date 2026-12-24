@@ -1,5 +1,73 @@
 # Change log
 
+## 2026-12-24 - Supplemental review fulfillment domain (local)
+
+- Added strict owner-bound upload and assigned-staff acceptance preflight, retaining original assessment/KYC references. Enforced one immutable submission per request, synthetic category/subject, finite size/quota and retained content.
+- Added exact latest-claim/proof binding, revision and bounded lease/freshness checks, UTC normalization, explicit private acceptance reasons and rejection of closed/expired/cancelled/stale operations. Acceptance does not change the loan outcome or KYC revision.
+- Added183 focused cases;327 scoped new/adjacent cases passed with warnings as errors. Ruff99 files/MyPy89 source files passed. ADR0007 records the required persistence/fenced-provider/HTTP/retention work; no migration, API, provider operation or UI was enabled.
+
+## 2026-12-24 - Supplemental fulfillment persistence (local)
+
+- Added migration0010 with separate submission, verification claim/result and acceptance records. Source references, hashes/categories, size/revision/lease/status checks and unique request/submission bindings are persisted.
+- Added immutable submission/acceptance triggers and runtime grants limited to SELECT/INSERT plus verification finalization fields. Both local databases upgraded; six migration/setup safety cases and strict MyPy passed. Upload/provider/acceptance HTTP adapters remain pending.
+
+- Added the first owner upload adapter at `/loans/{application_id}/evidence-requests/{request_id}/submission`; it authenticates before stream consumption, validates exact synthetic bytes, encrypts the supplement and advances one revision. Provider verification and staff acceptance remain separate.
+- Added `/loans/{application_id}/evidence-requests/{request_id}/verification`; it rechecks encrypted content integrity under lock and records a bounded local `EXACT_SYNTHETIC_MATCH` verification result. It changes no KYC or loan outcome; staff acceptance remains pending.
+
+## 2026-12-24 - Controlled evidence-request delivery (local)
+
+- Added migration0009 with immutable public requests, unique source-event and composite application/category binding, bounded validity/cancellation checks and runtime updates restricted to cancellation columns. Both catalogs upgraded with clean drift checks; earlier migrations preserved.
+- Added four operations (63 total): assigned publication/cancellation and staff/owner-paginated reads. Fresh quoted revisions, live roles/capabilities, CSRF/Origin, scoped existence masking and fixed-code denial audits are enforced. Public fields explicitly exclude staff/source/private-event data.
+- Added encrypted REVIEW_EVIDENCE_REQUEST local file-mail after commit. Pending cancellation clears ciphertext; bounded retry/dedup remains intact. Leased/delivered mail cannot be recalled and directs recipients to current status.
+- Passed772 backend,63 independent HTTP,32 independent SQL and25 framework cases; static/drift checks passed. Final reads found all25 checked state tables empty with references/base capabilities preserved; local services stopped. No dependency/reset/frontend change. Upload/fresh-verification acceptance, request UI and hosted/human acceptance remain pending.
+
+## 2026-12-24 - Controlled evidence-request domain (local)
+
+- Added strict immutable publication/cancellation commands and server-fact contexts. Publication requires assigned active verified staff with read/comment capabilities, a fresh manual-review revision and an unpublished evidence-request event from the original assessment.
+- Added explicit public instructions, source-derived synthetic categories, 1–168 hour validity and a public allowlist excluding staff/source identifiers. Cancellation advances once; a fresh repeated cancellation retains the first actor/time. Expired/closed requests cannot be changed.
+- Added95 focused cases; all144 new/adjacent resolution cases passed with warnings treated as errors. Backend Ruff92 files/MyPy83 source files passed. No migration, route, delivery, UI or KYC change; persistence and controlled fulfillment remain pending.
+
+## 2026-12-24 - Administrative review configuration (local)
+
+- Added a role-gated administrative assignment screen with open-case references, eligible staff selection, explicit replacement/grant/revocation confirmations and reload after uncertain writes. The page loads as a separate bundle.
+- Added two narrowly projected administrative metadata endpoints (59 total operations), excluding applicant financial facts/private notes and filtering ineligible/self/case-owner staff.
+- Added optional current-reviewer/current-grant identity conditions to writes; UI always supplies them. Existing clients retain omitted-field behavior. A committed concurrent reissue case checks one winner.
+- Added16 focused API cases and two administrator browser journeys; reused setup through a shared QA flow. Schema/dependencies unchanged; evidence fulfillment and hosted/human acceptance remain pending.
+
+## 2026-12-23 - Reviewer and applicant outcome screens (local)
+
+- Added role-gated assigned queue/current-review screens, typed clients, private event/history forms and separately confirmed final resolution with current scoped override checks. Applicant detail now shows the public manual outcome alongside original assessment.
+- Fresh reads gate all actions; failed/uncertain writes require reload/history review, private data is hidden on failed reads and unsafe requests are never automatically replayed. Confirmation resets on new reads/input changes.
+- Corrected ambiguous select accessible names found by the initial browser run. The final verifier passed the build,25 framework checks and42 Edge cases, plus its separate intentional diagnostic/artifact gate. Five new browser journeys include committed-response loss and revoked authority.
+- No backend/schema/dependency change. Administrative assignment UI, controlled evidence fulfillment, hosted verification and human/core acceptance remain pending; the review screenshot is synthetic, private and ignored.
+
+## 2026-12-23 - Assigned review events (local)
+
+- Added migration0008 with immutable private review events, kind-specific shape/revision constraints, timeline index and SELECT/INSERT-only runtime grants; both databases upgraded with clean drift checks.
+- Registered assigned-only event history and revision-bound writes for comments, internal evidence requests and nonbinding recommendations. Writes recheck specific permissions and atomically store event/revision/redacted audit without changing the outcome or notifying applicants.
+- Verified 31 focused event cases, two committed races and61 independent HTTP cases with all three event types. Updated OpenAPI inventory to57 operations and isolated event cleanup/reset guards.
+- Staff/applicant screens and controlled evidence fulfillment remain pending; internal requests do not reopen KYC or establish verified evidence. No standing grant or graph implementation was added.
+
+## 2026-12-23 - Core review HTTP integration (local)
+
+- Registered six assigned/admin review endpoints with strict bodies, live role/assignment/grant checks, bound CSRF/Origin, no-store responses, fixed-code denial audit and quoted revision enforcement.
+- Added allowlisted public manual resolution to applicant detail/list/decision reads while preserving original assessments and historical replay. Local notification delivery starts after the resolution commit.
+- Verified 29 focused API cases and 61 independent live HTTP cases, including two new synthetic multi-role approve/reject journeys without backend imports. Updated the OpenAPI contract inventory to 55 operations and guarded review fixture cleanup.
+- Review events, staff screens, applicant field rendering and a new hosted run remain pending. Schema stays 0007; no dependency, standing grant or graph implementation was added.
+
+## 2026-12-23 - Core review persistence and transaction verification (local)
+
+- Applied migration 0007 to both local databases: separate review assignment, scoped grant and immutable resolution tables, one-way revocation and bounded runtime grants; expanded the encrypted notification outbox with a public local review-outcome template.
+- Added live-authority service operations and atomic resolution/status/history/audit/intent writes, preserving original automatic evidence. Tested audit rollback, delivery failure/retry/deduplication and six committed concurrency/runtime cases.
+- Full backend gate passed 557 cases; independent SQL passed 30; lint/type/dependency and both drift checks passed. Fixed an initial Alembic naming error and a runtime document-lock privilege mismatch before the final gate. Both databases retain 31 application tables, reference catalogs and no fixture accounts/loans/grants.
+- Review HTTP/UI integration, new hosted verification and human/core acceptance remain pending. No schema reset, credential rotation, standing grant or graph implementation.
+
+## 2026-12-23 - Core manual-review domain foundation (local)
+
+- Added strict resolution commands and pure guards for assigned active/verified reviewers, scoped expiring/revocable override grants, original decision/policy/version references and current KYC for approval.
+- Verified 49 focused cases and backend Ruff/strict MyPy checks. Initial Pytest startup rejected a relative cache path; absolute cache path passed.
+- Added ADR 0006 covering append-only resolution, atomic history/audit/notification, future API/privacy contracts and remaining migration/concurrency/UI verification. No endpoint, migration, standing grant or hosted success is claimed for this step.
+
 ## 2026-12-23 ? Approved publication and verified hosted core CI
 
 - Published the reviewed source after explicit approval; first run51282564737 failed during a fresh dependency install before tests. The owner approved the CI correction and necessary follow-ups.

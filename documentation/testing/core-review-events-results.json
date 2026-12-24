@@ -1,0 +1,168 @@
+{
+  "status": "VERIFIED_LOCAL_REVIEW_EVENTS",
+  "published_baseline": "8f82488",
+  "working_tree_changes": true,
+  "hosted_for_this_step": false,
+  "migration": "0008_review_events",
+  "application_operations": 57,
+  "review_operations": 8,
+  "reports": {
+    "backend": {
+      "path": "backend/reports/core-backend.xml",
+      "counts": {
+        "tests": 619,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "20a803aa958ea92d80cc2f4bbe164f71a1739171d8d6a3cef470a74ebc23d100"
+    },
+    "independent_http": {
+      "path": "qa/reports/core-review-http.xml",
+      "counts": {
+        "tests": 61,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "4772924658110d04620311cd2eeac480e306d1b0645039dedfb1c527217b0edf"
+    },
+    "independent_sql": {
+      "path": "qa/reports/core-review-database.xml",
+      "counts": {
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "9d363eb50bf692c403efb7a093438e9de335db00425b9f47b4dbf2c9ff03c2bd"
+    }
+  },
+  "databases": {
+    "development": {
+      "head": "0008_review_events",
+      "application_tables": 32,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0,
+        "review_events": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "base_role_permission_mapping_preserved": true,
+      "drift_check": "passed"
+    },
+    "test": {
+      "head": "0008_review_events",
+      "application_tables": 32,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0,
+        "review_events": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "base_role_permission_mapping_preserved": true,
+      "drift_check": "passed"
+    }
+  },
+  "static_checks": {
+    "pip_check": "passed",
+    "backend_ruff_files": 89,
+    "strict_mypy_files": 80,
+    "scoped_qa_ruff_files": 4
+  },
+  "test_scope": {
+    "focused_event_cases": 31,
+    "new_committed_race_cases": 2,
+    "focused_cases_included_in_backend_total": true,
+    "independent_review_journeys_with_events": 2,
+    "independent_journeys_included_in_http_total": true
+  },
+  "scope_limits": [
+    "Evidence requests are internal records; applicant delivery/controlled fulfillment pending",
+    "Staff UI and applicant resolution rendering pending",
+    "No new browser/Newman or hosted run",
+    "Human/core acceptance and release/recovery pending",
+    "Neo4j implementation deferred"
+  ],
+  "lifecycle": {
+    "owned_test_api_8001": "stopped",
+    "schema_reset": false,
+    "persistent_keys_rotated": false,
+    "owned_postgres_cluster": "stopped",
+    "data_and_catalogs": "preserved"
+  },
+  "privacy": {
+    "final_report_files_scanned": 6,
+    "jwt_shaped_matches": 0,
+    "bounded_check_only": true,
+    "raw_reports_uploaded": false
+  },
+  "source_hashes": {
+    "backend/migrations/versions/0008_review_events_append_only_assigned_review_events.py": "2e91557e6d6cbabc30aad03095fa17d2118bdd7230a3745432cf879596dddbd7",
+    "backend/app/models/reviews.py": "4465e2c4c4160eaf9c41d588fbd39aa74e4c4fdfe7fba132a0825a9dd539d7e6",
+    "backend/app/schemas/reviews.py": "86ca25f656e2c787c5cb399c55e2aab1a46c3ec248a2057d1a4ce4aaacbb317f",
+    "backend/app/services/reviews.py": "ff33a01532e9f5fb06c47c5ca59ac69ae7162f69384ceb666db005a7727c2777",
+    "backend/app/api/reviews.py": "5dd99ec83e5c3ccd425221384b77fea0a2cc7914851998aa863446c7a46a9791",
+    "backend/tests/test_review_events.py": "8e83ff6c7fd2081e2f2d64c154a106d1c64e4cd8ff38a77a3cba6df2776fdeb9",
+    "backend/tests/test_review_event_concurrency.py": "8d87cd0e807ec2fc8ff165564ff052af8383dc2a085ba0165e4a7c7b020ed1e4",
+    "qa/tests/auth/test_reviews.py": "5fbd55d889d75ea4b49503ccf5aca044e1e31516e94c5e08ffb1998945f08823"
+  },
+  "traceability": {
+    "requirements": 84,
+    "partial": 59,
+    "planned": 25,
+    "human_not_run": 130
+  }
+}

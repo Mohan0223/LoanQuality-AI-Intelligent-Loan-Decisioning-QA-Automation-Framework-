@@ -11,3 +11,8 @@ cryptography==50.0.2
 email-validator==2.4.0
 httpx==0.29.0
 Pillow==13.0.0
+# Phase 15 advisory ML baseline; not imported by the core decision path.
+numpy==2.2.2
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.4.2

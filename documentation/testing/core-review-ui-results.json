@@ -1,0 +1,170 @@
+{
+  "status": "VERIFIED_LOCAL_REVIEW_UI",
+  "published_baseline": "8f82488",
+  "working_tree_changes": true,
+  "hosted_for_this_step": false,
+  "schema_changed": false,
+  "dependencies_changed": false,
+  "migration": "0008_review_events",
+  "application_operations": 57,
+  "frontend_routes": [
+    "/reviews",
+    "/reviews/:id"
+  ],
+  "reports": {
+    "edge_positive": {
+      "path": "qa/reports/phase10-edge-browser.xml",
+      "counts": {
+        "tests": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "0d7b4e014196eeb8a6940dae27bb9b8391ed4be547fb2b55c8f5c971a713cf29",
+      "expected_failure": false
+    },
+    "intentional_public_probe": {
+      "path": "qa/reports/phase10-edge-failure-probe.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "7ecbf2679025e051c60193dac12063037da7d27817d673d1575b81ada934cba6",
+      "expected_failure": true
+    }
+  },
+  "gates": {
+    "frontend_typescript_vite_build": "passed",
+    "transformed_modules": 2366,
+    "qa_lint_format_files": 30,
+    "framework_evidence_cases_passed": 25,
+    "verifier_exit_code": 0,
+    "full_review_browser_cases": 5,
+    "review_cases_included_in_positive_total": true
+  },
+  "databases": {
+    "development": {
+      "head": "0008_review_events",
+      "application_tables": 32,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0,
+        "review_events": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "base_role_permission_mapping_preserved": true
+    },
+    "test": {
+      "head": "0008_review_events",
+      "application_tables": 32,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0,
+        "review_events": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "base_role_permission_mapping_preserved": true
+    }
+  },
+  "scope_limits": [
+    "Reviewer UI only; administrator assignment console/unassigned-case discovery pending",
+    "Evidence-request delivery and controlled fulfillment pending",
+    "No new mobile/other-browser/a11y acceptance",
+    "Backend619/HTTP61/SQL31 are prior event-step results, not rerun here",
+    "New hosted CI, human/core acceptance and release/recovery pending",
+    "Neo4j implementation deferred"
+  ],
+  "lifecycle": {
+    "owned_test_api_8001": "stopped",
+    "owned_vite_5173": "stopped",
+    "persistent_keys_rotated": false,
+    "owned_postgres_cluster": "stopped",
+    "data_and_catalogs": "preserved"
+  },
+  "visual_inspection": {
+    "path": "qa\\reports\\phase14-review-screen.png",
+    "sha256": "3e0f2d51828026b19a71e2ffcca7357b9307327413a5d54aa0fd5b90e7553b28",
+    "agent_inspected": true,
+    "human_execution": false,
+    "synthetic_private_ignored": true
+  },
+  "privacy": {
+    "final_report_files_scanned": 4,
+    "jwt_shaped_matches": 0,
+    "bounded_check_only": true,
+    "raw_reports_uploaded": false
+  },
+  "prior_recorded_backend_hashes_match": true,
+  "source_hashes": {
+    "frontend/src/Portal.tsx": "d3b829ed3aebfb4c66ee398e99132266251f87085d1d4e05117e1951ad50cd7f",
+    "frontend/src/services/api.ts": "c0160734e4d76f5b4a3c30e7a7f367feb665b71a3cadd1d4bb37c0c762b8472a",
+    "frontend/src/services/loans.ts": "94decc4cb71d3b3fc26e2b53c7d5ff8f38e381c6713f3f4dd39e258b94b90b45",
+    "frontend/src/services/reviews.ts": "60173a3d276f94b5c3fc9ae701642e8b08c5d5d89463b2adba31bdb4f4dc0996",
+    "frontend/src/pages/ReviewPages.tsx": "19e60a611475c5b5de6b8377afd103bbca9e6e7c55c602c21b9d720a9f964d75",
+    "frontend/src/pages/LoanPages.tsx": "34c453578641b76f2a18588919c61fd605c90864ad381116e012c13762409c28",
+    "frontend/src/styles.css": "e58fc4cdf3a5322de9e4e8a4420eb58e4d7bd27e6478253f23589d069a1c1536",
+    "qa/pages/reviews.py": "53583bf72c28acbc8c5bcfefcabc31d74ebe9d8152a95ed350f7eb9ffea0cdd9",
+    "qa/tests/frontend/conftest.py": "94119b5336a1222af260d5a18d0b77c7ba3a9dffc8459ce0ce7b09aa1d4c477c",
+    "qa/tests/frontend/test_review_pages.py": "b2fd398bd7c8aab70e6970b3cd9edd863a1db5cf5b1d022e167f9310883a9306"
+  },
+  "traceability": {
+    "requirements": 84,
+    "partial": 59,
+    "planned": 25,
+    "human_not_run": 130
+  }
+}

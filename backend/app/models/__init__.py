@@ -35,6 +35,16 @@ from app.models.loans import (
     LoanApplication,
     LoanProduct,
 )
+from app.models.reviews import (
+    ReviewAssignment,
+    ReviewEvent,
+    ReviewEvidenceAcceptance,
+    ReviewEvidenceRequest,
+    ReviewEvidenceSubmission,
+    ReviewEvidenceVerification,
+    ReviewOverrideGrant,
+    ReviewResolution,
+)
 
 __all__ = [
     "AccountToken",
@@ -62,6 +72,14 @@ __all__ = [
     "RefreshToken",
     "Role",
     "RolePermission",
+    "ReviewAssignment",
+    "ReviewEvent",
+    "ReviewEvidenceRequest",
+    "ReviewEvidenceSubmission",
+    "ReviewEvidenceVerification",
+    "ReviewEvidenceAcceptance",
+    "ReviewOverrideGrant",
+    "ReviewResolution",
     "SessionFamily",
     "User",
     "UserRole",

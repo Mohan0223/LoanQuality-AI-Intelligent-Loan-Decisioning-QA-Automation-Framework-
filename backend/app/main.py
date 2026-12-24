@@ -21,6 +21,9 @@ from app.api.dependencies import SessionFactory, create_auth_dependencies
 from app.api.finance import finance_router
 from app.api.kyc import kyc_router
 from app.api.loans import loan_router
+from app.api.review_evidence import review_evidence_router
+from app.api.review_fulfillment import review_fulfillment_router
+from app.api.reviews import review_router
 from app.core.auth_config import AuthSettings
 from app.core.config import PROJECT_ROOT, Settings
 from app.core.kyc_config import KycSettings
@@ -144,6 +147,7 @@ def create_app(
                 "/api/v1/kyc",
                 "/api/v1/decisions",
                 "/api/v1/policies",
+                "/api/v1/reviews",
             )
         ):
             response.headers["Cache-Control"] = "no-store"
@@ -223,6 +227,9 @@ def create_app(
     application.include_router(loan_router(dependencies))
     application.include_router(kyc_router(dependencies, kyc))
     application.include_router(decision_router(dependencies, kyc))
+    application.include_router(review_router(dependencies, dispatcher))
+    application.include_router(review_evidence_router(dependencies, dispatcher))
+    application.include_router(review_fulfillment_router(dependencies, kyc))
 
     @application.get("/health/live", tags=["health"])
     async def liveness(request: Request) -> JSONResponse:

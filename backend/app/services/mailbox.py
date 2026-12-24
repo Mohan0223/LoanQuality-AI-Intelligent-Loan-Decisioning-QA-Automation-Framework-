@@ -8,6 +8,7 @@ from datetime import UTC, datetime, timedelta
 from email.message import EmailMessage
 from email.policy import SMTP
 from pathlib import Path
+from typing import get_args
 from uuid import UUID, uuid4
 
 from sqlalchemy import select
@@ -17,6 +18,8 @@ from sqlalchemy.orm import Session
 from app.core.auth_config import AuthSettings
 from app.core.security import Security
 from app.models import Notification
+from app.services.manual_review import ResolutionCommand
+from app.services.review_evidence_domain import EvidenceDocumentType
 
 SessionFactory = Callable[[], Session]
 
@@ -29,6 +32,45 @@ def _expires(payload: dict[str, str]) -> datetime:
 
 
 def _validate_payload(payload: dict[str, str], template: str) -> datetime:
+    if template == "REVIEW_EVIDENCE_REQUEST":
+        if (
+            set(payload)
+            != {
+                "purpose",
+                "application_id",
+                "request_id",
+                "document_type",
+                "public_instruction",
+                "expires_at",
+            }
+            or payload.get("purpose") != template
+            or payload.get("document_type") not in get_args(EvidenceDocumentType)
+            or not 10 <= len(payload.get("public_instruction", "")) <= 1000
+        ):
+            raise ValueError("Invalid local notification payload.")
+        UUID(payload["application_id"])
+        UUID(payload["request_id"])
+        ResolutionCommand.valid_reason(payload["public_instruction"])
+        return _expires(payload)
+    if template == "REVIEW_OUTCOME":
+        if (
+            set(payload)
+            != {
+                "purpose",
+                "application_id",
+                "resolution_id",
+                "outcome",
+                "reason_code",
+                "expires_at",
+            }
+            or payload.get("purpose") != template
+            or (payload.get("outcome"), payload.get("reason_code"))
+            not in {("APPROVED", "MANUAL_APPROVAL"), ("REJECTED", "MANUAL_REJECTION")}
+        ):
+            raise ValueError("Invalid local notification payload.")
+        UUID(payload["application_id"])
+        UUID(payload["resolution_id"])
+        return _expires(payload)
     if (
         template not in {"VERIFY_EMAIL", "RESET_PASSWORD"}
         or payload.get("purpose") != template
@@ -62,17 +104,44 @@ class FileMailbox:
         message["From"] = "LoanQuality local capture <no-reply@loanquality.test>"
         message["To"] = recipient
         message["Subject"] = (
-            "Verify your LoanQuality account"
-            if template == "VERIFY_EMAIL"
-            else "Reset your LoanQuality password"
+            "Your synthetic review outcome"
+            if template == "REVIEW_OUTCOME"
+            else (
+                "Verify your LoanQuality account"
+                if template == "VERIFY_EMAIL"
+                else "Reset your LoanQuality password"
+            )
         )
         message["Message-ID"] = f"<{notification_id}@loanquality.test>"
-        message.set_content(
+        if template == "REVIEW_EVIDENCE_REQUEST":
+            message.replace_header("Subject", "Additional synthetic evidence requested")
+        content = (
             "Local development notification. No external email was sent.\n\n"
             f"Purpose: {template}\n"
-            f"Token: {payload['token']}\n"
+            f"Token: {payload.get('token', '')}\n"
             f"Expires: {payload['expires_at']}\n"
         )
+        if template == "REVIEW_OUTCOME":
+            content = (
+                "Local development notification. No external email was sent.\n\n"
+                f"Application: {payload['application_id']}\n"
+                f"Outcome: {payload['outcome']}\n"
+                f"Reason: {payload['reason_code']}\n"
+                "This synthetic demonstration is not a credit offer.\n"
+            )
+        if template == "REVIEW_EVIDENCE_REQUEST":
+            content = (
+                "Local development notification. No external email was sent.\n\n"
+                f"Application: {payload['application_id']}\n"
+                f"Request: {payload['request_id']}\n"
+                f"Document category: {payload['document_type']}\n"
+                f"Instruction: {payload['public_instruction']}\n"
+                f"Expires: {payload['expires_at']}\n"
+                "Check current request status before responding. "
+                "Requests may close or be cancelled.\n"
+                "This synthetic demonstration is not a credit offer.\n"
+            )
+        message.set_content(content)
         temporary: Path | None = None
         try:
             with tempfile.NamedTemporaryFile(

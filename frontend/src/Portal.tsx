@@ -1,4 +1,4 @@
-import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { Activity, Banknote, Blocks, Calculator, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings2, ShieldCheck, UserRound, Users, X } from 'lucide-react'
 import { useAuth } from './auth/AuthProvider'
@@ -10,6 +10,8 @@ import { ComponentsPage, OverviewPage, PrivacyPage, ProfilePage, SecurityPage, S
 import { ApplicantProfilePage, ApplicationDetailPage, ApplicationsPage, EditApplicationPage, NewApplicationPage, ProductsPage } from './pages/LoanPages'
 import { EmiCalculatorPage } from './pages/FinancePages'
 import { KycPage } from './pages/KycPage'
+import { ReviewDetailPage, ReviewsPage } from './pages/ReviewPages'
+const ReviewAdministrationPage = lazy(() => import('./pages/ReviewAdministrationPage').then(module => ({ default: module.ReviewAdministrationPage })))
 
 const titles: Record<string, string> = {
   '/sign-in': 'Sign in', '/register': 'Create account', '/verify-email': 'Verify email',
@@ -18,10 +20,13 @@ const titles: Record<string, string> = {
   '/system-status': 'System status', '/design-system': 'Components', '/privacy': 'Privacy terms',
   '/products': 'Loan products', '/applications': 'Applications', '/applications/new': 'New application',
   '/applicant-profile': 'Applicant profile', '/emi-calculator': 'EMI calculator',
+  '/reviews': 'Assigned reviews',
+  '/review-assignments': 'Review assignments',
 }
 
 function pageTitle(pathname: string): string {
   if (titles[pathname]) return titles[pathname]
+  if (/^\/reviews\/[^/]+$/.test(pathname)) return 'Review details'
   if (/^\/applications\/[^/]+\/kyc$/.test(pathname)) return 'Synthetic KYC'
   if (/^\/applications\/[^/]+\/edit$/.test(pathname)) return 'Edit application'
   if (/^\/applications\/[^/]+$/.test(pathname)) return 'Application details'
@@ -67,6 +72,20 @@ function RequireApplicant({ children }: { children: ReactNode }) {
   return user?.roles.includes('APPLICANT') && user.permissions.includes('loan:read_own')
     ? children
     : <Card><EmptyState title="Access restricted" description="Loan applications are available to applicant accounts."><Link className="button button-secondary" to="/overview">Back to overview</Link></EmptyState></Card>
+}
+
+function RequireReviewer({ children }: { children: ReactNode }) {
+  const { user } = useAuth()
+  return user?.roles.some(role => ['LOAN_OFFICER', 'RISK_ANALYST'].includes(role)) && user.permissions.includes('review:read_assigned')
+    ? children
+    : <Card><EmptyState title="Access restricted" description="Assigned reviews are available only to authorized review staff." /></Card>
+}
+
+function RequireReviewAdministrator() {
+  const { user } = useAuth()
+  return user?.roles.includes('ADMINISTRATOR') && user.permissions.includes('permission:grant')
+    ? <Suspense fallback={<Spinner label="Loading review configuration?" />}><ReviewAdministrationPage /></Suspense>
+    : <Card><EmptyState title="Access restricted" description="Review configuration requires administrative grant authority." /></Card>
 }
 
 function RequireProductRead() {
@@ -143,6 +162,8 @@ function AppShell({ children }: { children: ReactNode }) {
             <NavLink className="nav-item" to="/applicant-profile"><UserRound size={19} aria-hidden="true" />Applicant profile</NavLink>
           </>}
           {admin && <NavLink className="nav-item" to="/users"><Users size={19} aria-hidden="true" />Users</NavLink>}
+          {user.roles.includes('ADMINISTRATOR') && user.permissions.includes('permission:grant') && <NavLink className="nav-item" to="/review-assignments"><Users size={19} aria-hidden="true" />Review assignments</NavLink>}
+          {user.roles.some(role => ['LOAN_OFFICER', 'RISK_ANALYST'].includes(role)) && user.permissions.includes('review:read_assigned') && <NavLink className="nav-item" to="/reviews"><FileText size={19} aria-hidden="true" />Assigned reviews</NavLink>}
         </> : <>
           <NavLink className="nav-item" to="/sign-in"><ShieldCheck size={19} aria-hidden="true" />Sign in</NavLink>
           <NavLink className="nav-item" to="/register"><Users size={19} aria-hidden="true" />Create account</NavLink>
@@ -192,6 +213,9 @@ export default function Portal() {
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/security" element={<SecurityPage />} />
       <Route path="/users" element={<RequireAdministrator />} />
+      <Route path="/reviews" element={<RequireReviewer><ReviewsPage /></RequireReviewer>} />
+      <Route path="/review-assignments" element={<RequireReviewAdministrator />} />
+      <Route path="/reviews/:id" element={<RequireReviewer><ReviewDetailPage /></RequireReviewer>} />
       <Route path="/products" element={<RequireProductRead />} />
       <Route path="/emi-calculator" element={<RequireCalculator />} />
       <Route path="/applications" element={<RequireApplicant><ApplicationsPage /></RequireApplicant>} />

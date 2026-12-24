@@ -58,7 +58,14 @@ class UITarget:
             time.sleep(0.05)
         pytest.fail("The synthetic browser notification was not captured.", pytrace=False)
 
-    def promote_owned_account(self, account):
+    def promote_owned_account(self, account, role_code="ADMINISTRATOR"):
+        if role_code not in {"ADMINISTRATOR", "LOAN_OFFICER", "RISK_ANALYST"}:
+            pytest.fail("Unsupported isolated fixture role.", pytrace=False)
+        identity = self.connection.execute(
+            "SELECT current_database(),current_user,host(inet_server_addr()),inet_server_port()"
+        ).fetchone()
+        if identity != ("loanquality_test", "loanquality_test", "127.0.0.1", 55432):
+            pytest.fail("Fixture role configuration refused a different target.", pytrace=False)
         user = self.connection.execute(
             "SELECT id FROM users WHERE email = %s", (account.email,)
         ).fetchone()
@@ -67,7 +74,7 @@ class UITarget:
                 "Only this fixture's generated account can receive a fixture role.", pytrace=False
             )
         role = self.connection.execute(
-            "SELECT id FROM roles WHERE code = 'ADMINISTRATOR'"
+            "SELECT id FROM roles WHERE code = %s", (role_code,)
         ).fetchone()
         assert role is not None
         self.connection.execute("DELETE FROM user_roles WHERE user_id = %s", (user[0],))

@@ -97,7 +97,7 @@ def test_committed_profile_has_one_winner_for_the_same_revision():
 
 def test_current_schema_head_and_immutable_decision_guards(database_connection):
     assert database_connection.execute("SELECT version_num FROM alembic_version").fetchone() == (
-        "0006_policy_publication_keys",
+        "0009_review_evidence",
     )
     triggers = database_connection.execute(
         "SELECT tgname FROM pg_trigger WHERE NOT tgisinternal AND tgname = ANY(%s)",
@@ -106,7 +106,70 @@ def test_current_schema_head_and_immutable_decision_guards(database_connection):
                 "trg_decision_policies_immutable",
                 "trg_loan_decisions_immutable",
                 "trg_decision_executions_immutable",
+                "trg_review_resolutions_immutable",
+                "trg_review_grants_revocation",
+                "trg_review_events_immutable",
+                "trg_review_evidence_requests_immutable",
             ],
         ),
     ).fetchall()
-    assert len(triggers) == 3
+    assert len(triggers) == 7
+
+
+def test_review_event_constraints_and_runtime_privileges(database_connection):
+    constraints = database_connection.execute(
+        "SELECT conname FROM pg_constraint WHERE conrelid='review_events'::regclass"
+    ).fetchall()
+    names = {row[0] for row in constraints}
+    assert {
+        "ck_review_events_kind_payload",
+        "ck_review_events_text_bounds",
+        "ck_review_events_revision",
+        "uq_review_events_application_id",
+    } <= names
+    for privilege, expected in (
+        ("SELECT", True),
+        ("INSERT", True),
+        ("UPDATE", False),
+        ("DELETE", False),
+    ):
+        assert database_connection.execute(
+            "SELECT has_table_privilege('loanquality_test_runtime','review_events',%s)",
+            (privilege,),
+        ).fetchone() == (expected,)
+
+
+def test_evidence_request_binding_immutability_and_column_privileges(database_connection):
+    constraints = database_connection.execute(
+        "SELECT conname FROM pg_constraint WHERE conrelid='review_evidence_requests'::regclass"
+    ).fetchall()
+    assert {
+        "fk_review_evidence_requests_source",
+        "uq_review_evidence_requests_source_event_id",
+        "ck_review_evidence_requests_cancellation_shape",
+        "ck_review_evidence_requests_validity_bounds",
+        "ck_review_evidence_requests_instruction_bounds",
+    } <= {row[0] for row in constraints}
+    source = database_connection.execute(
+        "SELECT pg_get_constraintdef(oid) FROM pg_constraint "
+        "WHERE conname='fk_review_evidence_requests_source'"
+    ).fetchone()[0]
+    assert "FOREIGN KEY (source_event_id, application_id, document_type)" in source
+    assert "REFERENCES review_events(id, application_id, requested_document_type)" in source
+    for privilege, expected in (
+        ("SELECT", True),
+        ("INSERT", True),
+        ("UPDATE", False),
+        ("DELETE", False),
+    ):
+        assert database_connection.execute(
+            "SELECT has_table_privilege('loanquality_test_runtime','review_evidence_requests',%s)",
+            (privilege,),
+        ).fetchone() == (expected,)
+    columns = database_connection.execute(
+        "SELECT column_name,has_column_privilege('loanquality_test_runtime',"
+        "'review_evidence_requests',column_name,'UPDATE') FROM information_schema.columns "
+        "WHERE table_schema='public' AND table_name='review_evidence_requests'"
+    ).fetchall()
+    assert len(columns) == 10
+    assert {name for name, allowed in columns if allowed} == {"cancelled_at", "cancelled_by"}

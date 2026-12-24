@@ -26,7 +26,19 @@ def delete_owned_loans(connection: psycopg.Connection, user_ids: list[UUID]) -> 
         "(SELECT id FROM decision_executions WHERE application_id=ANY(%s))",
         (loan_ids,),
     )
-    for table in ("loan_decisions", "decision_executions", "decision_assignments"):
+    for table in (
+        "review_evidence_requests",
+        "review_evidence_acceptances",
+        "review_evidence_verifications",
+        "review_evidence_submissions",
+        "review_resolutions",
+        "review_events",
+        "review_override_grants",
+        "review_assignments",
+        "loan_decisions",
+        "decision_executions",
+        "decision_assignments",
+    ):
         connection.execute(f"DELETE FROM {table} WHERE application_id=ANY(%s)", (loan_ids,))
     connection.execute(
         "DELETE FROM idempotency_requests WHERE actor_id=ANY(%s) OR resource_id=ANY(%s)",

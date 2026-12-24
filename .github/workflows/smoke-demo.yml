@@ -1,0 +1,45 @@
+name: Deployed demo smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: "Deployed Render API URL, including https://"
+        required: true
+        type: string
+      frontend_url:
+        description: "Deployed Vercel frontend URL, including https://"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check API health and version
+        env:
+          API_URL: ${{ inputs.api_url }}
+        run: |
+          set -eu
+          curl --fail-with-body --silent --show-error "$API_URL/health"
+          curl --fail-with-body --silent --show-error "$API_URL/api/v1/system/version"
+
+      - name: Check frontend response
+        env:
+          FRONTEND_URL: ${{ inputs.frontend_url }}
+        run: curl --fail-with-body --silent --show-error "$FRONTEND_URL/"
+
+      - name: Check API CORS preflight
+        env:
+          API_URL: ${{ inputs.api_url }}
+          FRONTEND_URL: ${{ inputs.frontend_url }}
+        run: |
+          set -eu
+          headers="$(curl --fail-with-body --silent --show-error -i -X OPTIONS "$API_URL/api/v1/auth/me" \
+            -H "Origin: $FRONTEND_URL" \
+            -H "Access-Control-Request-Method: GET")"
+          printf '%s\n' "$headers" | grep -i "access-control-allow-origin: $FRONTEND_URL"

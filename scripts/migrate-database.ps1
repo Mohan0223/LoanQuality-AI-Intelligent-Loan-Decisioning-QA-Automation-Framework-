@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('development', 'test')]
+    [ValidateSet('development', 'test', 'production')]
     [string]$Environment,
     [ValidateSet('upgrade', 'current', 'check', 'history')]
     [string]$Action = 'upgrade'

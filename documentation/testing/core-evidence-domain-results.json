@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-24",
+  "status": "LOCAL_DOMAIN_STEP_VERIFIED_FEATURE_INCOMPLETE",
+  "scope": "Pure evidence-request domain plus existing resolution-domain regression only",
+  "suite": {
+    "tests": 144,
+    "passed": 144,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 0,
+    "reported_seconds": 0.27,
+    "by_module": {
+      "tests.test_review_evidence_domain": 95,
+      "tests.test_manual_review": 49
+    }
+  },
+  "static": {
+    "ruff_lint": "PASS",
+    "ruff_formatted_files": 92,
+    "mypy_source_files": 83
+  },
+  "manual_evidence_regression": {
+    "tests": 9,
+    "passed": 9,
+    "reported_seconds": 0.51
+  },
+  "sha256": {
+    "backend/reports/core-evidence-domain.xml": "5206dde460106939bfb0cb40c7a16640bd32216b8843725eac7adbe1546657e3",
+    "backend/reports/core-evidence-domain.html": "baaf9f76ac5a97d8c22204b223249db29ca02e6e87499c80ab11cbdfc8eb9ec4",
+    "backend/app/services/review_evidence_domain.py": "f3ee647b94ad5bd4c00142485b959960dbdbeebc9f8facc2e1789f0e92822030",
+    "backend/tests/test_review_evidence_domain.py": "bc5a675579d56f54dd0d9325b933ee45f3bc14d78eef14604171f2d57a93dff0"
+  },
+  "bounded_jwt_shape_scan": {
+    "backend/reports/core-evidence-domain.xml": 0,
+    "backend/reports/core-evidence-domain.html": 0
+  },
+  "loopback_ports_observed_closed": {
+    "8001": true,
+    "5173": true,
+    "55432": true
+  },
+  "database_started_or_mutated": false,
+  "new_api_operations": 0,
+  "unchanged_api_operations": 59,
+  "unchanged_schema_revision": "0008_review_events",
+  "human_cases": {
+    "NOT_RUN": 130
+  },
+  "requirements": {
+    "count": 84,
+    "implementation": {
+      "PARTIAL": 59,
+      "PLANNED": 25
+    }
+  },
+  "not_verified": [
+    "request persistence, constraints and races",
+    "request HTTP ownership and denial auditing",
+    "encrypted request delivery",
+    "controlled uploads and fresh verification",
+    "request UI",
+    "new full backend/HTTP/SQL/browser regression",
+    "new hosted CI",
+    "human acceptance"
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "status": "VERIFIED_LOCAL_EVIDENCE_REQUEST_DELIVERY",
+  "recorded_on": "2026-12-24",
+  "working_tree_changes": true,
+  "hosted_for_this_step": false,
+  "published_baseline": "8f82488",
+  "migration": "0009_review_evidence",
+  "application_operations": 63,
+  "review_request_operations": 14,
+  "dependencies_changed": false,
+  "reports": {
+    "backend": {
+      "path": "backend/reports/core-backend.xml",
+      "counts": {
+        "tests": 772,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 197.861,
+      "sha256": "5455a285424e6ace68a13ce21f4282830932d1dc4eba64483544fa12aeab32bd"
+    },
+    "independent_http": {
+      "path": "qa/reports/core-evidence-http.xml",
+      "counts": {
+        "tests": 63,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 24.233,
+      "sha256": "da7c24cb61497715b41d08494aba5ae35e186280c9c96830b6fcc90ba705b3b4"
+    },
+    "independent_sql": {
+      "path": "qa/reports/core-evidence-database.xml",
+      "counts": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 1.544,
+      "sha256": "ece4b8f590f7db4a9548fc42baa1eba46e758370f4b68cf19a8868a74727d9d0"
+    },
+    "framework": {
+      "path": "qa/reports/core-evidence-framework.xml",
+      "counts": {
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 0.877,
+      "sha256": "403e094926247190a38d5f5453d1980e757486c6a9ad1108ed0e93cb656f935f"
+    }
+  },
+  "static": {
+    "ruff_files": 97,
+    "mypy_source_files": 87,
+    "changed_qa_runner_files": 6,
+    "backend_pip_check": "PASS",
+    "both_model_drift_checks": "PASS"
+  },
+  "databases": {
+    "development": {
+      "head": "0009_review_evidence",
+      "application_tables": 33,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0,
+        "review_events": 0,
+        "review_evidence_requests": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "base_role_permissions_preserved": true
+    },
+    "test": {
+      "head": "0009_review_evidence",
+      "application_tables": 33,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0,
+        "review_events": 0,
+        "review_evidence_requests": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "base_role_permissions_preserved": true
+    }
+  },
+  "privacy": {
+    "final_reports_scanned": 7,
+    "jwt_shaped_matches": 0,
+    "bounded_check_only": true,
+    "raw_reports_uploaded": false
+  },
+  "source_sha256": {
+    "backend/app/api/review_evidence.py": "1b6a095999ce98f263d3e03424a89f5235126a7a4212e67fa69634f301cb9f1e",
+    "backend/app/services/review_evidence.py": "6c2cd34b6bda4452336c18322cc05ae0fcfbe0e6a73b52058f8c896984f4b9cb",
+    "backend/app/services/review_evidence_domain.py": "f3ee647b94ad5bd4c00142485b959960dbdbeebc9f8facc2e1789f0e92822030",
+    "backend/app/models/reviews.py": "63fe4f42e43c721a70b8f28c19541cb40e15e47fdde644b28e925e04a5ce742d",
+    "backend/app/schemas/reviews.py": "52b1fb5d0718abdf327ed1c9bfff4b1a9fc1ef3ca1163642613bcebef4d10536",
+    "backend/app/services/mailbox.py": "b5acfe4b8f04e8266548ab22cfe88d7a9bc238d066799b55ab71053d9a32d19f",
+    "backend/migrations/versions/0009_review_evidence_controlled_review_evidence_requests.py": "d33e355af86abea872685da0006b7d4b7a76ceb25644212eda9a9cb94e8a25b1",
+    "backend/tests/test_review_evidence.py": "99521d956db481254be945803e40aec0305840345f943241110e9784747d4a9a",
+    "backend/tests/test_review_evidence_concurrency.py": "350fe3ed79247d5a378d137eb7f8f2deace68a934eed586f9a40d486fa9b5afa",
+    "qa/tests/auth/test_reviews.py": "9b8b65e53e4bf9c1aa9e5b75c9142d695cdd23fd9bd945f06a2532a3709522dc",
+    "qa/tests/database/test_transactions.py": "f60a8938e594fe3124da5328ca6c93961b092009de54ebef7bd2a783a38d3ec9"
+  },
+  "traceability": {
+    "requirements": 84,
+    "partial": 59,
+    "planned": 25,
+    "human_not_run": 130
+  },
+  "limits": [
+    "No request upload/fresh-verification acceptance",
+    "No request UI",
+    "No new browser/build/Newman run",
+    "No new hosted CI or human acceptance",
+    "Local synthetic file-mail only; no external email",
+    "No reset/downgrade rehearsal",
+    "Leased/delivered messages cannot be recalled",
+    "Graph implementation deferred"
+  ],
+  "lifecycle": {
+    "schema_reset": false,
+    "persistent_keys_rotated": false,
+    "owned_test_api_8001": "stopped",
+    "owned_vite_5173": "stopped",
+    "owned_postgres_cluster": "stopped",
+    "data_and_catalogs": "preserved",
+    "shutdown_observation": "Owned stop command succeeded; subsequent pg_ctl status reported no server running.",
+    "ports_observed_closed": {
+      "8001": true,
+      "5173": true,
+      "55432": true
+    }
+  },
+  "manual_workbook_recheck": {
+    "passed": 9,
+    "seconds": 0.48,
+    "overlaps_framework_suite": true
+  }
+}

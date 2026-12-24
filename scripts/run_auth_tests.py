@@ -129,6 +129,8 @@ if __name__ == "__main__":
             "phase7-auth-http",
             "phase8-auth-http",
             "phase11-auth-http",
+            "core-review-http",
+            "core-evidence-http",
         ),
         default="phase3-auth-http",
     )

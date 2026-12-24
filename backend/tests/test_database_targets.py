@@ -14,10 +14,15 @@ def isolated_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("TEST_DATABASE_URL", raising=False)
 
 
-@pytest.mark.parametrize("environment", ["", "production", "staging"])
+@pytest.mark.parametrize("environment", ["", "staging"])
 def test_maintenance_requires_supported_explicit_target(environment: str) -> None:
     with pytest.raises(ValueError, match="explicit environment"):
         targets.load_target(environment)
+
+
+def test_production_requires_database_url() -> None:
+    with pytest.raises(ValueError, match="Production migration database URL"):
+        targets.load_target("production")
 
 
 @pytest.mark.parametrize(

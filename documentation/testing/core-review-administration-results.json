@@ -1,0 +1,222 @@
+{
+  "status": "VERIFIED_LOCAL_REVIEW_ADMINISTRATION",
+  "recorded_on": "2026-12-24",
+  "published_baseline": "8f82488",
+  "working_tree_changes": true,
+  "hosted_for_this_step": false,
+  "migration": "0008_review_events",
+  "application_operations": 59,
+  "review_operations": 10,
+  "schema_changed": false,
+  "dependencies_changed": false,
+  "reports": {
+    "backend": {
+      "path": "backend/reports/core-backend.xml",
+      "counts": {
+        "tests": 636,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "7e971a6b55be49636e8daca3a2e736e352216eaeabb8a05f6d29bbe3b06d91dc",
+      "expected_failure": false
+    },
+    "independent_http": {
+      "path": "qa/reports/core-review-http.xml",
+      "counts": {
+        "tests": 61,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "7872ec75e2ebc7b4ae1b75bb081875d0071bcc7af80805c60c3eecf492536897",
+      "expected_failure": false
+    },
+    "independent_sql": {
+      "path": "qa/reports/core-review-database.xml",
+      "counts": {
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "5e1259600e7fe4068ac404150e7009663de80da815be79ee1a21ed2218e2621c",
+      "expected_failure": false
+    },
+    "edge_positive": {
+      "path": "qa/reports/phase10-edge-browser.xml",
+      "counts": {
+        "tests": 44,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "1588a846f223517b8ca571a96d871b118c5eac1f618d0d016f408eb1e6fec410",
+      "expected_failure": false
+    },
+    "intentional_public_probe": {
+      "path": "qa/reports/phase10-edge-failure-probe.xml",
+      "counts": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "sha256": "532de00b9c8bfa15adca9d11ff0cc95f62ed704ccb91f50d34f91f48e179ea58",
+      "expected_failure": true
+    }
+  },
+  "databases": {
+    "development": {
+      "head": "0008_review_events",
+      "application_tables": 32,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0,
+        "review_events": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "base_role_permission_mapping_preserved": true,
+      "drift_check": "passed"
+    },
+    "test": {
+      "head": "0008_review_events",
+      "application_tables": 32,
+      "stateful_rows": {
+        "users": 0,
+        "applicants": 0,
+        "loan_applications": 0,
+        "financial_profiles": 0,
+        "application_status_history": 0,
+        "idempotency_requests": 0,
+        "session_families": 0,
+        "refresh_tokens": 0,
+        "account_tokens": 0,
+        "notifications": 0,
+        "kyc_cases": 0,
+        "kyc_documents": 0,
+        "kyc_verifications": 0,
+        "kyc_provider_attempts": 0,
+        "synthetic_identity_claims": 0,
+        "mock_provider_controls": 0,
+        "decision_assignments": 0,
+        "decision_executions": 0,
+        "loan_decisions": 0,
+        "decision_provider_attempts": 0,
+        "review_assignments": 0,
+        "review_override_grants": 0,
+        "review_resolutions": 0,
+        "review_events": 0
+      },
+      "reference_counts": {
+        "roles": 5,
+        "permissions": 25,
+        "loan_products": 5,
+        "decision_policies": 1
+      },
+      "base_role_permission_mapping_preserved": true,
+      "drift_check": "passed"
+    }
+  },
+  "gates": {
+    "backend_ruff_files": 90,
+    "strict_mypy_files": 81,
+    "qa_framework_lint_format_files": 33,
+    "framework_evidence_cases": 25,
+    "frontend_typescript_vite_build": "passed",
+    "transformed_modules": 2368,
+    "verifiers_exit_code": 0
+  },
+  "new_test_scope": {
+    "focused_api_cases": 16,
+    "committed_conditional_reissue_race": 1,
+    "new_backend_cases_included_in636": true,
+    "administrative_browser_cases": 2,
+    "browser_cases_included_in44": true
+  },
+  "scope_limits": [
+    "Controlled applicant evidence-request delivery/fulfillment pending",
+    "Other core audit/notification/release and human acceptance pending",
+    "No new mobile/other-browser/full a11y acceptance",
+    "New review changes remain local; no new hosted run",
+    "Neo4j implementation deferred"
+  ],
+  "lifecycle": {
+    "owned_test_api_8001": "stopped",
+    "owned_vite_5173": "stopped",
+    "schema_reset": false,
+    "persistent_keys_rotated": false,
+    "owned_postgres_cluster": "stopped",
+    "data_and_catalogs": "preserved",
+    "shutdown_observation": "Stop request found no live PostgreSQL PID; subsequent pg_ctl status and socket checks confirmed cluster already down.",
+    "ports_closed": {
+      "55432": true,
+      "8001": true,
+      "5173": true
+    }
+  },
+  "privacy": {
+    "final_report_files_scanned": 10,
+    "jwt_shaped_matches": 0,
+    "bounded_check_only": true,
+    "raw_reports_uploaded": false
+  },
+  "visual_inspection": {
+    "path": "qa/reports/phase14-review-administration.png",
+    "sha256": "254fdbec91f90adf482ff678f9052e8f068a6c16658564789903713490dd5872",
+    "agent_inspected": true,
+    "human_execution": false,
+    "synthetic_private_ignored": true
+  },
+  "bundle": {
+    "entry_bytes": 496911,
+    "administrative_lazy_chunk_bytes": 7726,
+    "warning_threshold_raised": false
+  },
+  "source_hashes": {
+    "backend/app/api/reviews.py": "e5c77c83526f5094327542a5dd6a5fa40a40900ffbd771789cf163e940e5e0d0",
+    "backend/app/services/reviews.py": "5671c52eb66479177e43d1b112342faf644baebd8439da10730892c422ce4b90",
+    "backend/app/schemas/reviews.py": "c6130e032f3b6abfe15c224592ce838fb6cb510d3fc1d92a76d4e780d6cf0e73",
+    "backend/tests/test_review_administration.py": "db07b14f9541393918870ac5f062b4aab4bc39ad1b032e122a72fbf56faaa7d6",
+    "backend/tests/test_review_concurrency.py": "d1614e8b3d4b4be72454b70fa7c54fc870ee79673ac1f3a1f1d6822edeb2a9be",
+    "frontend/src/pages/ReviewAdministrationPage.tsx": "0a197766dd076d369e775f668314d896b8649a44f5017afcee6d24f37c8cba79",
+    "frontend/src/services/reviews.ts": "78baaf9a49e83248670fc7b73cd6e2487fef61b5de4f32a4296fcb3b43e38962",
+    "frontend/src/Portal.tsx": "0925b088ed0ddf29c349516b8882749d9bdeb33e2b2baf77b1235c3ae58fde5d",
+    "qa/flows/reviews.py": "50c898ad25494c8650e3c50a32dfd3f6c788fab5dd2ed54dd8795aafbb03ad93",
+    "qa/pages/review_administration.py": "5351e5bb8ad1e87b96ef732d074c1b2ce10d301893a0965d0e85c4edf5c6be2f",
+    "qa/tests/frontend/test_review_administration_pages.py": "629e5e016aeee1aaff63bc36003e52fa28da4c98df02098f1503d6ecb4db17b9",
+    "qa/tests/auth/test_reviews.py": "5d8fdffeaff6e384276bd58ebef018f18ab58abb70f93e693f78b62b80ade5e4"
+  },
+  "traceability": {
+    "requirements": 84,
+    "partial": 59,
+    "planned": 25,
+    "human_not_run": 130
+  }
+}

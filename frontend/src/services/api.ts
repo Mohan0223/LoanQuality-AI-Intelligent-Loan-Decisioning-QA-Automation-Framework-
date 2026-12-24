@@ -33,6 +33,11 @@ interface CsrfResponse {
 }
 
 const messages: Record<string, string> = {
+  review_configuration_conflict: 'Assignment or override authority changed. Reload configuration before another action.',
+  review_forbidden: 'Your current review permissions do not allow this action.',
+  override_grant_required: 'Final resolution requires a current scoped override grant. Reload the review.',
+  review_state_conflict: 'The review changed or closed. Reload it and check the current history before another action.',
+  current_verified_kyc_required: 'Approval requires current verified synthetic KYC matching the assessment. Review the evidence before proceeding.',
   assessment_unavailable: 'The mock assessment could not complete. Review the recorded application status before assigned recovery.',
   evaluation_in_progress: 'An assessment is already recorded as active. Reload the application before another action.',
   execution_claim_expired: 'This assessment claim expired. An assigned evaluator can inspect recovery.',
