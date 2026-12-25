@@ -45,7 +45,6 @@ class Database:
         database_url = settings.database_url.get_secret_value()
         connect_args: dict[str, str | int] = {
             "connect_timeout": 3,
-            "options": "-c statement_timeout=3000",
         }
         hostaddr = _ipv4_hostaddr(database_url)
         if hostaddr is not None:
