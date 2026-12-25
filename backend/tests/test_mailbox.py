@@ -20,7 +20,7 @@ from app.core.security import Security
 from app.db.targets import assert_connection_target, load_target, target_engine
 from app.models import Notification, User
 from app.services.authentication import AuthError, AuthService
-from app.services.mailbox import FileMailbox, MailDispatcher
+from app.services.mailbox import FileMailbox, MailDispatcher, ResendMailbox
 
 
 @pytest.fixture
@@ -153,6 +153,41 @@ def test_capture_is_mime_and_repeated_delivery_uses_one_immutable_file(tmp_path:
     unchanged = repeated.read_bytes() == before
     assert unchanged
     assert len(list(tmp_path.iterdir())) == 1
+
+
+def test_resend_delivery_uses_scoped_key_and_idempotency(monkeypatch: pytest.MonkeyPatch) -> None:
+    identifier = uuid4()
+    payload = {
+        "token": secrets.token_urlsafe(48),
+        "purpose": "VERIFY_EMAIL",
+        "expires_at": (datetime.now(UTC) + timedelta(minutes=30)).isoformat(),
+    }
+    captured: dict[str, object] = {}
+
+    def fake_post(url: str, **kwargs: object) -> object:
+        captured["url"] = url
+        captured.update(kwargs)
+        import httpx
+
+        return httpx.Response(200, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr("app.services.mailbox.httpx.post", fake_post)
+    ResendMailbox("sending-secret", "LoanQuality AI <no-reply@example.test>").deliver(
+        identifier,
+        "recipient@example.test",
+        "VERIFY_EMAIL",
+        payload,
+    )
+
+    assert captured["url"] == "https://api.resend.com/emails"
+    headers = captured["headers"]
+    assert isinstance(headers, dict)
+    assert headers["Authorization"] == "Bearer sending-secret"
+    assert headers["Idempotency-Key"] == f"loanquality-notification-{identifier}"
+    body = captured["json"]
+    assert isinstance(body, dict)
+    assert body["to"] == ["recipient@example.test"]
+    assert body["text"] and payload["token"] in body["text"]
 
 
 def test_pending_retry_respects_backoff_without_spending_another_attempt(mail: MailContext) -> None:

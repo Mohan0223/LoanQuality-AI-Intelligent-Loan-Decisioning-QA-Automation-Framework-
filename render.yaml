@@ -29,5 +29,11 @@ services:
         sync: false
       - key: DOCUMENT_ENCRYPTION_KEY
         sync: false
+      - key: MAIL_PROVIDER
+        value: file
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
       - key: COOKIE_SECURE
         value: "true"

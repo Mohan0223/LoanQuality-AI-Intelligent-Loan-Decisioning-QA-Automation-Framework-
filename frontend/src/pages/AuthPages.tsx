@@ -108,7 +108,7 @@ export function RegisterPage() {
     <FormHeading title="Create your account">A few details to get you started.</FormHeading>
     {created ? <div className="page-stack">
       <Alert variant="success" title="Account created">Verify your email before signing in. A verification message has been requested.</Alert>
-      <p className="body-muted">This demonstration captures email locally. Use the verification token from your local message; no external email is sent.</p>
+      <p className="body-muted">Use the verification token from the message sent to your email address.</p>
       <Link className="button button-primary" to="/verify-email" state={{ email }}>Verify your email</Link>
       <Link className="inline-link" to="/sign-in">Back to sign in</Link>
     </div> : <>
@@ -140,7 +140,7 @@ export function VerifyEmailPage() {
   return <AuthLayout>
     <FormHeading title="Verify your email">One last check before you sign in.</FormHeading>
     {verified ? <div className="page-stack"><Alert variant="success">Email verified. You can now sign in.</Alert><Link className="button button-primary" to="/sign-in">Continue to sign in</Link></div> : <>
-      <p className="body-muted">Paste the verification token from your local demonstration email. Tokens expire after 60 minutes.</p>
+      <p className="body-muted">Paste the verification token from your verification message. Tokens expire after 60 minutes.</p>
       {action.error && <Alert variant="error">{action.error}</Alert>}
       <form className="form-stack" onSubmit={submit}>
         <PasswordField label="Verification token" autoComplete="off" required minLength={32} maxLength={256} value={token} onChange={event => setToken(event.target.value)} />
@@ -150,7 +150,7 @@ export function VerifyEmailPage() {
       <h3>Need a new token?</h3>
       {resend.error && <Alert variant="error">{resend.error}</Alert>}
       {resend.success && <Alert variant="success">{resend.success}</Alert>}
-      <form className="form-stack" onSubmit={event => { event.preventDefault(); void resend.run(async () => { await auth.resendVerification(email); resend.setSuccess('If the account is eligible, a new verification message will be available locally.') }) }}>
+      <form className="form-stack" onSubmit={event => { event.preventDefault(); void resend.run(async () => { await auth.resendVerification(email); resend.setSuccess('If the account is eligible, a new verification message will be sent.') }) }}>
         <Input label="Email address" type="email" required autoComplete="email" maxLength={254} value={email} onChange={event => setEmail(event.target.value)} />
         <Button type="submit" variant="secondary" busy={resend.busy}>Send a new verification token</Button>
       </form>
@@ -195,7 +195,7 @@ export function ResetPasswordPage() {
   }
   return <AuthLayout>
     <FormHeading title="Reset your password">Choose a new password for your account.</FormHeading>
-    <p className="body-muted">Use the reset token from your local message. Reset tokens expire after 15 minutes.</p>
+    <p className="body-muted">Use the reset token from your password-reset message. Reset tokens expire after 15 minutes.</p>
     {action.error && <Alert variant="error">{action.error}</Alert>}
     <form className="form-stack" onSubmit={submit}>
       <PasswordField label="Reset token" autoComplete="off" required minLength={32} maxLength={256} value={token} onChange={event => setToken(event.target.value)} />

@@ -8,9 +8,10 @@ from datetime import UTC, datetime, timedelta
 from email.message import EmailMessage
 from email.policy import SMTP
 from pathlib import Path
-from typing import get_args
+from typing import Protocol, get_args
 from uuid import UUID, uuid4
 
+import httpx
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -22,6 +23,18 @@ from app.services.manual_review import ResolutionCommand
 from app.services.review_evidence_domain import EvidenceDocumentType
 
 SessionFactory = Callable[[], Session]
+
+
+class DeliveryMailbox(Protocol):
+    """Minimal delivery contract shared by local capture and external providers."""
+
+    def deliver(
+        self,
+        notification_id: UUID,
+        recipient: str,
+        template: str,
+        payload: dict[str, str],
+    ) -> object: ...
 
 
 def _expires(payload: dict[str, str]) -> datetime:
@@ -157,6 +170,82 @@ class FileMailbox:
         return destination
 
 
+def _message_content(template: str, payload: dict[str, str]) -> tuple[str, str]:
+    """Build the plain-text subject and body shared by local and external delivery."""
+    subject = (
+        "Your synthetic review outcome"
+        if template == "REVIEW_OUTCOME"
+        else (
+            "Verify your LoanQuality account"
+            if template == "VERIFY_EMAIL"
+            else "Reset your LoanQuality password"
+        )
+    )
+    if template == "REVIEW_OUTCOME":
+        body = (
+            "LoanQuality AI synthetic demonstration.\n\n"
+            f"Application: {payload['application_id']}\n"
+            f"Outcome: {payload['outcome']}\n"
+            f"Reason: {payload['reason_code']}\n"
+            "This synthetic demonstration is not a credit offer.\n"
+        )
+    elif template == "REVIEW_EVIDENCE_REQUEST":
+        body = (
+            "LoanQuality AI synthetic demonstration.\n\n"
+            f"Application: {payload['application_id']}\n"
+            f"Request: {payload['request_id']}\n"
+            f"Document category: {payload['document_type']}\n"
+            f"Instruction: {payload['public_instruction']}\n"
+            f"Expires: {payload['expires_at']}\n"
+            "Check current request status before responding. "
+            "Requests may close or be cancelled.\n"
+            "This synthetic demonstration is not a credit offer.\n"
+        )
+    else:
+        body = (
+            "LoanQuality AI notification.\n\n"
+            f"Purpose: {template}\n"
+            f"Token: {payload.get('token', '')}\n"
+            f"Expires: {payload['expires_at']}\n"
+        )
+    return subject, body
+
+
+class ResendMailbox:
+    """Deliver encrypted outbox notifications through Resend's HTTPS API."""
+
+    def __init__(self, api_key: str, from_address: str) -> None:
+        self._api_key = api_key
+        self._from_address = from_address
+
+    def deliver(
+        self,
+        notification_id: UUID,
+        recipient: str,
+        template: str,
+        payload: dict[str, str],
+    ) -> None:
+        _validate_payload(payload, template)
+        subject, body = _message_content(template, payload)
+        response = httpx.post(
+            "https://api.resend.com/emails",
+            headers={
+                "Authorization": f"Bearer {self._api_key}",
+                "Content-Type": "application/json",
+                "Idempotency-Key": f"loanquality-notification-{notification_id}",
+                "User-Agent": "loanquality-api",
+            },
+            json={
+                "from": self._from_address,
+                "to": [recipient],
+                "subject": subject,
+                "text": body,
+            },
+            timeout=10.0,
+        )
+        response.raise_for_status()
+
+
 @dataclass(frozen=True)
 class _Claim:
     identifier: UUID
@@ -173,7 +262,7 @@ class MailDispatcher:
         self,
         session_factory: SessionFactory,
         settings: AuthSettings,
-        mailbox: FileMailbox,
+        mailbox: DeliveryMailbox,
     ) -> None:
         self.sessions = session_factory
         self.security = Security(settings)

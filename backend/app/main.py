@@ -31,7 +31,7 @@ from app.core.logging import configure_logging
 from app.core.security import Security
 from app.db.session import Database
 from app.services.authentication import AuthError
-from app.services.mailbox import FileMailbox, MailDispatcher
+from app.services.mailbox import DeliveryMailbox, FileMailbox, MailDispatcher, ResendMailbox
 
 DatabaseProbe = Callable[[], bool]
 REQUEST_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
@@ -46,7 +46,7 @@ def create_app(
     database_probe: DatabaseProbe | None = None,
     session_factory: SessionFactory | None = None,
     auth_settings: AuthSettings | None = None,
-    mailbox: FileMailbox | None = None,
+    mailbox: DeliveryMailbox | None = None,
     kyc_settings: KycSettings | None = None,
 ) -> FastAPI:
     """Create a local API; tests may inject a deterministic database probe."""
@@ -67,11 +67,18 @@ def create_app(
     probe = database_probe if database_probe is not None else cast(Database, database).is_ready
     sessions = session_factory if session_factory is not None else cast(Database, database).sessions
     security = Security(authentication)
-    local_mailbox = (
-        mailbox
-        if mailbox is not None
-        else FileMailbox(PROJECT_ROOT / ".local" / "mail" / configuration.app_env)
-    )
+    if mailbox is not None:
+        local_mailbox = mailbox
+    elif authentication.mail_provider == "resend":
+        # AuthSettings validates both values when Resend is selected.
+        assert authentication.resend_api_key is not None
+        assert authentication.mail_from_address is not None
+        local_mailbox = ResendMailbox(
+            authentication.resend_api_key.get_secret_value(),
+            authentication.mail_from_address,
+        )
+    else:
+        local_mailbox = FileMailbox(PROJECT_ROOT / ".local" / "mail" / configuration.app_env)
     dispatcher = MailDispatcher(sessions, authentication, local_mailbox)
     logger = configure_logging()
 

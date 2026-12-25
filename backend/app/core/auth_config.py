@@ -3,7 +3,7 @@
 from typing import Literal
 
 from cryptography.fernet import Fernet
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app.core.config import PROJECT_ROOT
@@ -32,6 +32,19 @@ class AuthSettings(BaseSettings):
     ip_limit: int = Field(default=30, ge=1, le=1000)
     rate_window_seconds: int = Field(default=900, ge=60, le=86400)
     cookie_secure: bool = False
+    mail_provider: Literal["file", "resend"] = "file"
+    resend_api_key: SecretStr | None = None
+    mail_from_address: str | None = None
+
+    @model_validator(mode="after")
+    def validate_mail_provider(self) -> "AuthSettings":
+        """Require provider credentials only when external delivery is selected."""
+        if self.mail_provider == "resend":
+            if self.resend_api_key is None or not self.resend_api_key.get_secret_value():
+                raise ValueError("RESEND_API_KEY is required when MAIL_PROVIDER=resend.")
+            if not self.mail_from_address or not self.mail_from_address.strip():
+                raise ValueError("MAIL_FROM_ADDRESS is required when MAIL_PROVIDER=resend.")
+        return self
 
     @field_validator("jwt_secret")
     @classmethod

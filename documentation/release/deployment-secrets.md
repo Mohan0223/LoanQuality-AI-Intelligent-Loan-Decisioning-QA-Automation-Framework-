@@ -12,6 +12,9 @@ Required:
 - `JWT_SECRET` — generated secret of at least 48 characters.
 - `MAIL_ENCRYPTION_KEY` — generated Fernet key.
 - `DOCUMENT_ENCRYPTION_KEY` — generated Fernet key.
+- `MAIL_PROVIDER` — keep `file` for local capture, or set `resend` for external delivery.
+- `RESEND_API_KEY` — Resend sending-access key; required only when `MAIL_PROVIDER=resend`.
+- `MAIL_FROM_ADDRESS` — sender address from a domain verified in Resend; required only when `MAIL_PROVIDER=resend`.
 
 Required values already defined by `render.yaml`:
 
@@ -34,4 +37,4 @@ The guarded deploy workflow performs build/static checks first and triggers hook
 
 ## Not yet enabled
 
-`NEO4J_*`, `GEMINI_API_KEY`, and external mail-provider credentials are not currently consumed by application code. Adding those secrets alone does not enable graph, Gemini, or external email functionality.
+`NEO4J_*` and `GEMINI_API_KEY` are not currently consumed by application code. External email is enabled by setting `MAIL_PROVIDER=resend` together with the Resend credentials above.

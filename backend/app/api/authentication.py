@@ -3,7 +3,7 @@
 import secrets
 from collections.abc import Callable
 from datetime import UTC, datetime
-from typing import TypeVar
+from typing import Literal, TypeVar
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request
@@ -66,6 +66,7 @@ def authentication_router(
     csrf_guard = account.csrf_guard
     current_principal = account.current_principal
     bound_principal = account.bound_principal
+    cookie_samesite: Literal["lax", "none"] = "none" if settings.cookie_secure else "lax"
 
     def perform(service: AuthService, operation: Callable[[], T]) -> T:
         try:
@@ -101,7 +102,7 @@ def authentication_router(
             path="/api/v1",
             secure=settings.cookie_secure,
             httponly=False,
-            samesite="lax",
+            samesite=cookie_samesite,
         )
 
     def token_response(request: Request, tokens: SessionTokens) -> JSONResponse:
@@ -116,7 +117,7 @@ def authentication_router(
             path="/api/v1",
             secure=settings.cookie_secure,
             httponly=True,
-            samesite="lax",
+            samesite=cookie_samesite,
         )
         result.set_cookie(
             REFRESH_COOKIE,
@@ -125,7 +126,7 @@ def authentication_router(
             path="/api/v1/auth",
             secure=settings.cookie_secure,
             httponly=True,
-            samesite="lax",
+            samesite=cookie_samesite,
         )
         set_csrf_cookie(result, tokens.csrf_cookie)
         return result
@@ -138,7 +139,11 @@ def authentication_router(
             (CSRF_COOKIE, "/api/v1", False),
         ):
             result.delete_cookie(
-                name, path=path, secure=settings.cookie_secure, httponly=http_only, samesite="lax"
+                name,
+                path=path,
+                secure=settings.cookie_secure,
+                httponly=http_only,
+                samesite=cookie_samesite,
             )
         return result
 
